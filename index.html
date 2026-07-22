@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>M50 Index App</title>
+  <title>M50 Mente Viva</title>
   <link rel="preconnect" href="https://api.fontshare.com" />
   <link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700,900&display=swap" rel="stylesheet" />
   <style>
@@ -15,8 +15,8 @@
       --text-xl: clamp(1.5rem, 1.2rem + 1.25vw, 2.25rem);
       --space-1: .25rem; --space-2: .5rem; --space-3: .75rem; --space-4: 1rem; --space-5: 1.25rem; --space-6: 1.5rem; --space-8: 2rem; --space-10: 2.5rem; --space-12: 3rem; --space-16: 4rem;
       --color-bg: #f7f6f2; --color-surface: #f9f8f5; --color-surface-2: #fbfbf9; --color-surface-offset: #f3f0ec; --color-border: #d4d1ca; --color-divider: #dcd9d5;
-      --color-text: #28251d; --color-text-muted: #6f6b63; --color-text-faint: #9b978d; --color-text-inverse: #f9f8f4;
-      --color-primary: #01696f; --color-primary-hover: #0c4e54; --color-primary-highlight: #cedcd8; --color-success: #437a22; --color-warning: #964219; --color-error: #a12c7b; --color-blue: #006494;
+      --color-text: #222017; --color-text-muted: #6f6b63; --color-text-faint: #9b978d; --color-text-inverse: #f9f8f4;
+      --color-primary: #015d6c; --color-primary-hover: #014452; --color-primary-highlight: #cedcd8; --color-success: #437a22; --color-warning: #964219; --color-error: #a12c7b; --color-blue: #006494;
       --radius-sm: .375rem; --radius-md: .5rem; --radius-lg: .75rem; --radius-xl: 1rem; --radius-full: 9999px;
       --shadow-sm: 0 1px 2px rgba(40,37,29,.06); --shadow-md: 0 8px 24px rgba(40,37,29,.08); --shadow-lg: 0 12px 32px rgba(40,37,29,.12);
       --transition: 180ms cubic-bezier(0.16, 1, 0.3, 1);
@@ -36,24 +36,26 @@
     input,select,textarea{width:100%;padding:.85rem 1rem;border:1px solid var(--color-border);border-radius:var(--radius-md);background:var(--color-surface-2)}
     textarea{min-height:96px;resize:vertical}
     h1,h2,h3,h4,p{margin:0}
-    .app{display:grid;grid-template-columns:300px 1fr;height:100dvh;overflow:hidden}
+    .app{display:grid;grid-template-columns:280px 1fr;height:100dvh;overflow:hidden}
     .sidebar{background:var(--color-surface);border-right:1px solid var(--color-divider);padding:var(--space-6);display:flex;flex-direction:column;gap:var(--space-6);overflow:auto}
     .main{display:grid;grid-template-rows:auto 1fr;overflow:hidden}
     .topbar{display:flex;justify-content:space-between;align-items:center;padding:var(--space-4) var(--space-6);border-bottom:1px solid var(--color-divider);background:color-mix(in srgb, var(--color-surface) 92%, transparent);backdrop-filter:blur(10px)}
-    .content{overflow:auto;padding:var(--space-6);display:grid;gap:var(--space-6)}
+    .content{overflow:auto;padding:var(--space-6);display:grid;gap:var(--space-6);background:radial-gradient(circle at top left,#eef3f1,transparent 55%),var(--color-bg)}
     .brand{display:flex;gap:var(--space-3);align-items:center}
     .logo{width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,var(--color-primary),var(--color-blue));display:grid;place-items:center;color:white;box-shadow:var(--shadow-md)}
     .brand small{display:block;color:var(--color-text-muted);font-size:var(--text-xs);margin-top:2px}
     .nav{display:grid;gap:var(--space-2)}
-    .nav button{display:flex;align-items:center;gap:var(--space-3);padding:.85rem 1rem;border-radius:var(--radius-lg);font-size:var(--text-sm);text-align:left}
+    .nav button{display:flex;align-items:center;gap:var(--space-3);padding:.8rem .9rem;border-radius:var(--radius-lg);font-size:var(--text-sm);text-align:left}
+    .nav button span.icon{width:1.5rem;display:inline-flex;justify-content:center}
     .nav button.active,.nav button:hover{background:var(--color-primary-highlight);color:var(--color-primary)}
-    .card{background:var(--color-surface);border:1px solid color-mix(in srgb,var(--color-text) 10%, transparent);border-radius:var(--radius-xl);box-shadow:var(--shadow-sm)}
-    .hero{padding:var(--space-6);display:grid;grid-template-columns:1.6fr 1fr;gap:var(--space-6)}
+    .card{background:var(--color-surface);border:1px solid color-mix(in srgb,var(--color-text) 8%, transparent);border-radius:var(--radius-xl);box-shadow:var(--shadow-sm)}
+    .hero{padding:var(--space-5);display:grid;grid-template-columns:1.5fr 1.1fr;gap:var(--space-6);align-items:center}
+    .hero-right{padding:var(--space-4);border-radius:var(--radius-lg);background:var(--color-surface-2);border:1px dashed var(--color-border)}
     .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--space-4)}
     .kpi,.panel{padding:var(--space-5)}
     .kpi .value{font-size:var(--text-xl);font-weight:900;font-variant-numeric:tabular-nums lining-nums}
     .muted{color:var(--color-text-muted)}
-    .grid-2{display:grid;grid-template-columns:1.1fr .9fr;gap:var(--space-6)}
+    .grid-2{display:grid;grid-template-columns:1.05fr .95fr;gap:var(--space-6)}
     .panel h3{font-size:var(--text-lg);margin-bottom:var(--space-4)}
     .form-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:var(--space-4)}
     .form-grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--space-4)}
@@ -61,7 +63,7 @@
     .field label{font-size:var(--text-sm);font-weight:700}
     .block{padding:var(--space-5);border:1px solid var(--color-divider);border-radius:var(--radius-lg);background:var(--color-surface-2);display:grid;gap:var(--space-4)}
     .block-title{display:flex;justify-content:space-between;align-items:center;gap:var(--space-4)}
-    .score-row{display:grid;grid-template-columns:1.8fr .7fr .5fr;gap:var(--space-3);align-items:end}
+    .score-row{display:grid;grid-template-columns:1.4fr .7fr .6fr;gap:var(--space-3);align-items:end}
     .btn-row{display:flex;flex-wrap:wrap;gap:var(--space-3)}
     .btn{padding:.9rem 1.1rem;border-radius:var(--radius-md);font-weight:700;font-size:var(--text-sm);border:1px solid transparent}
     .btn-primary{background:var(--color-primary);color:var(--color-text-inverse)}
@@ -92,8 +94,13 @@
     .report-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:var(--space-4)}
     .report-box{padding:var(--space-4);background:var(--color-surface-2);border:1px solid var(--color-divider);border-radius:var(--radius-lg)}
     .small{font-size:var(--text-xs)}
+    details{border-radius:var(--radius-md);background:var(--color-surface);padding:.75rem 1rem;border:1px dashed var(--color-border)}
+    details summary{cursor:pointer;font-size:var(--text-sm);font-weight:700;color:var(--color-text-muted);list-style:none}
+    details summary::-webkit-details-marker{display:none}
+    details[open]{background:var(--color-surface-offset)}
     .right{margin-left:auto}
     .danger{color:var(--color-error)}
+    .tagline{font-size:var(--text-sm);color:var(--color-text-muted)}
     @media (max-width: 1100px){
       .hero,.grid-2,.report-grid{grid-template-columns:1fr}
       .kpis,.scores{grid-template-columns:repeat(2,1fr)}
@@ -116,82 +123,113 @@
     <aside class="sidebar no-print">
       <div class="brand">
         <div class="logo" aria-hidden="true">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-label="Logo M50"><path d="M4 18V6l4.5 6L13 6v12"/><path d="M20 7h-4a2 2 0 0 0 0 4h3a2 2 0 0 1 0 4h-4"/></svg>
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-label="Logo M50 Mente Viva">
+            <path d="M4 18V6l4.5 6L13 6v12"/>
+            <path d="M20 7h-4a2 2 0 0 0 0 4h3a2 2 0 0 1 0 4h-4"/>
+          </svg>
         </div>
         <div>
-          <strong>M50 Index</strong>
-          <small>Controle interno de longevidade funcional</small>
+          <strong>M50 Mente Viva</strong>
+          <small>Monitorização funcional 50+</small>
         </div>
       </div>
       <nav class="nav">
-        <button class="active" data-screen="dashboard">Painel</button>
-        <button data-screen="students">Alunos</button>
-        <button data-screen="new-test">Novo teste</button>
-        <button data-screen="report">Relatório</button>
+        <button class="active" data-screen="dashboard"><span class="icon">🏠</span> Painel</button>
+        <button data-screen="students"><span class="icon">🧍</span> Alunos</button>
+        <button data-screen="new-test"><span class="icon">📝</span> Novo teste</button>
+        <button data-screen="report"><span class="icon">📄</span> Relatório</button>
       </nav>
       <div class="notice small">
-        O protocolo é de rastreamento funcional e acompanhamento de evolução. Não constitui diagnóstico médico, psicológico ou neuropsicológico.
+        O M50 Mente Viva é um protocolo de rastreio funcional e acompanhamento de evolução.
+        Não constitui diagnóstico médico, psicológico ou neuropsicológico.
       </div>
     </aside>
 
     <section class="main">
       <header class="topbar no-print">
         <div>
-          <h1 style="font-size:var(--text-xl);">M50 Index</h1>
-          <p class="muted">Cadastro de alunos, histórico e emissão de relatório em PDF</p>
+          <h1 style="font-size:var(--text-xl);">M50 Mente Viva</h1>
+          <p class="tagline">Ferramenta interna do Espaço M50 para acompanhar cognição, mobilidade e autonomia.</p>
         </div>
         <div class="toolbar">
           <input id="globalSearch" class="search" placeholder="Buscar por nome, CPF ou telefone" />
-          <button class="btn btn-secondary" id="themeToggle">Alternar tema</button>
+          <button class="btn btn-secondary" id="themeToggle">Tema claro/escuro</button>
         </div>
       </header>
 
       <main class="content">
+        <!-- PAINEL -->
         <section id="screen-dashboard">
           <div class="hero card">
             <div>
-              <span class="pill">Controle funcional 50+</span>
-              <h2 style="font-size:var(--text-xl);margin:12px 0;">Base única para acompanhar evolução, riscos e histórico individual.</h2>
-              <p class="muted">Cadastre novos alunos, aplique o teste, compare avaliações antigas e gere um relatório pronto para imprimir ou salvar em PDF.</p>
+              <span class="pill">Protocolo interno · 50+</span>
+              <h2 style="font-size:var(--text-xl);margin:12px 0;">Visão rápida da saúde funcional dos alunos do M50.</h2>
+              <p class="muted">Aqui você registra o teste M50 Mente Viva, acompanha a evolução e identifica cedo quem precisa de mais atenção.</p>
               <div class="btn-row" style="margin-top:20px;">
-                <button class="btn btn-primary" data-screen-link="new-test">Lançar novo teste</button>
-                <button class="btn btn-secondary" data-screen-link="students">Consultar histórico</button>
+                <button class="btn btn-primary" data-screen-link="new-test">Novo teste</button>
+                <button class="btn btn-secondary" data-screen-link="students">Histórico de alunos</button>
               </div>
             </div>
-            <div class="card panel" style="background:var(--color-surface-2)">
-              <h3>Como funciona</h3>
-              <p class="muted">1. Cadastra aluno.</p>
-              <p class="muted">2. Registra teste M50.</p>
-              <p class="muted">3. Gera devolutiva com 5 indicadores.</p>
-              <p class="muted">4. Imprime ou salva como PDF.</p>
+            <div class="hero-right">
+              <h3 style="font-size:var(--text-lg);margin-bottom:8px;">Fluxo de uso</h3>
+              <p class="small muted">1. Cadastrar o aluno uma única vez.</p>
+              <p class="small muted">2. Aplicar o protocolo em 5 blocos guiados.</p>
+              <p class="small muted">3. Salvar o teste e gerar o relatório.</p>
+              <p class="small muted">4. Imprimir ou salvar em PDF para discussão com o aluno.</p>
             </div>
           </div>
           <div class="kpis">
-            <div class="card kpi"><span class="muted small">Alunos cadastrados</span><div class="value" id="kpiStudents">0</div></div>
-            <div class="card kpi"><span class="muted small">Testes realizados</span><div class="value" id="kpiTests">0</div></div>
-            <div class="card kpi"><span class="muted small">Média geral</span><div class="value" id="kpiAverage">0</div></div>
-            <div class="card kpi"><span class="muted small">Casos em atenção/risco</span><div class="value" id="kpiRisk">0</div></div>
+            <div class="card kpi">
+              <span class="muted small">Alunos cadastrados</span>
+              <div class="value" id="kpiStudents">0</div>
+            </div>
+            <div class="card kpi">
+              <span class="muted small">Testes realizados</span>
+              <div class="value" id="kpiTests">0</div>
+            </div>
+            <div class="card kpi">
+              <span class="muted small">Média geral (0–100)</span>
+              <div class="value" id="kpiAverage">0</div>
+            </div>
+            <div class="card kpi">
+              <span class="muted small">Em atenção/risco (&lt;70)</span>
+              <div class="value" id="kpiRisk">0</div>
+            </div>
           </div>
         </section>
 
+        <!-- ALUNOS -->
         <section id="screen-students" class="hidden">
           <div class="grid-2">
             <div class="card panel">
               <div class="student-header">
                 <div>
                   <h3>Cadastro de aluno</h3>
-                  <p class="muted">Registro interno do aluno e dados básicos para busca futura.</p>
+                  <p class="muted">Dados básicos para acompanhar a trajetória no M50 Mente Viva.</p>
                 </div>
               </div>
               <form id="studentForm" class="form-grid" style="margin-top:16px;">
                 <div class="field"><label>Nome completo</label><input required name="name" /></div>
                 <div class="field"><label>Data de nascimento</label><input type="date" required name="birthDate" /></div>
-                <div class="field"><label>Sexo</label><select name="sex" required><option value="">Selecione</option><option>Feminino</option><option>Masculino</option><option>Outro</option></select></div>
+                <div class="field">
+                  <label>Sexo</label>
+                  <select name="sex" required>
+                    <option value="">Selecione</option>
+                    <option>Feminino</option>
+                    <option>Masculino</option>
+                    <option>Outro</option>
+                  </select>
+                </div>
                 <div class="field"><label>CPF</label><input name="cpf" /></div>
                 <div class="field"><label>Telefone</label><input name="phone" /></div>
                 <div class="field"><label>E-mail</label><input type="email" name="email" /></div>
-                <div class="field" style="grid-column:1/-1"><label>Observações</label><textarea name="notes" placeholder="Condições, limitações, observações relevantes"></textarea></div>
-                <div class="btn-row" style="grid-column:1/-1"><button class="btn btn-primary" type="submit">Salvar aluno</button></div>
+                <div class="field" style="grid-column:1/-1">
+                  <label>Observações</label>
+                  <textarea name="notes" placeholder="Condições clínicas relevantes, limitações, medicações, histórico de quedas etc."></textarea>
+                </div>
+                <div class="btn-row" style="grid-column:1/-1">
+                  <button class="btn btn-primary" type="submit">Salvar aluno</button>
+                </div>
               </form>
             </div>
             <div class="card panel">
@@ -201,14 +239,15 @@
           </div>
         </section>
 
+        <!-- NOVO TESTE -->
         <section id="screen-new-test" class="hidden">
           <div class="card panel">
             <div class="student-header">
               <div>
-                <h3>Novo teste M50</h3>
-                <p class="muted">Selecione um aluno, preencha os blocos e gere a devolutiva funcional.</p>
+                <h3>Novo teste M50 Mente Viva</h3>
+                <p class="muted">Siga as instruções em cada bloco. O sistema calcula o índice final automaticamente.</p>
               </div>
-              <span class="pill">0 a 100 pontos</span>
+              <span class="pill">Escala 0–100</span>
             </div>
             <form id="testForm" class="report" style="margin-top:20px;">
               <div class="form-grid-3">
@@ -217,88 +256,282 @@
                 <div class="field"><label>Avaliador</label><input id="evaluator" placeholder="Nome do profissional" /></div>
               </div>
 
+              <!-- BLOCO 1 COGNIÇÃO -->
               <div class="block">
-                <div class="block-title"><h4>Bloco 1 – Cognição</h4><span class="pill">25 pts</span></div>
-                <div class="score-row">
-                  <div class="field"><label>Fluência verbal</label><select data-block="cognition" data-max="5"><option value="">Pontuação</option><option>5</option><option>4</option><option>3</option><option>2</option><option>1</option></select></div>
-                  <div class="field"><label>Meta</label><input value="0-5" disabled /></div>
-                  <div class="field"><label>Obs.</label><input data-note="fluencia" /></div>
+                <div class="block-title">
+                  <h4>Bloco 1 – Cognição (máx. 25 pts)</h4>
+                  <span class="pill">🧠 Funções superiores</span>
                 </div>
+
+                <details>
+                  <summary>Como aplicar este bloco</summary>
+                  <p class="small" style="margin-top:8px;">
+                    • Garanta que o ambiente esteja silencioso e o aluno usando óculos/aparelho auditivo, se necessário.<br>
+                    • Explique: “Vou propor algumas tarefas rápidas de memória e atenção. Não é prova, é só pra conhecer melhor como você está hoje.”<br>
+                    • Siga cada subteste na ordem abaixo: Fluência verbal → Memória imediata → seguir com outros blocos → Memória tardia → Relógio → Meses ao contrário.
+                  </p>
+                </details>
+
                 <div class="score-row">
-                  <div class="field"><label>Memória imediata</label><select data-block="cognition" data-max="5"><option value=""></option><option>5</option><option>3</option><option>1</option><option>0</option></select></div>
-                  <div class="field"><label>Meta</label><input value="0-5" disabled /></div>
-                  <div class="field"><label>Obs.</label><input data-note="memoria-imediata" /></div>
+                  <div class="field">
+                    <label>Fluência verbal – animais em 60 s</label>
+                    <select data-block="cognition" data-max="5">
+                      <option value="">Pontuação</option>
+                      <option>5</option><option>4</option><option>3</option><option>2</option><option>1</option>
+                    </select>
+                  </div>
+                  <div class="field"><label>Referência</label><input value="5 pts ≥ 20 animais" disabled /></div>
+                  <div class="field"><label>Obs.</label><input data-note="fluencia" placeholder="Ex.: muitos tempos de pausa, dificuldade de iniciar..." /></div>
                 </div>
+
+                <details>
+                  <summary>Instruções – Fluência verbal</summary>
+                  <p class="small" style="margin-top:8px;">
+                    1. Diga: “Durante 1 minuto, fale o maior número possível de <strong>animais</strong>. Pode ser qualquer animal. Comece quando eu disser já.”<br>
+                    2. Inicie o cronômetro e registre a quantidade de palavras diferentes ditas.<br>
+                    3. Não dê exemplos durante a tarefa. Só estimule: “pode continuar”.
+                  </p>
+                </details>
+
                 <div class="score-row">
-                  <div class="field"><label>Memória tardia</label><select data-block="cognition" data-max="5"><option value=""></option><option>5</option><option>3</option><option>1</option><option>0</option></select></div>
-                  <div class="field"><label>Meta</label><input value="0-5" disabled /></div>
-                  <div class="field"><label>Obs.</label><input data-note="memoria-tardia" /></div>
+                  <div class="field">
+                    <label>Memória imediata – 3 palavras</label>
+                    <select data-block="cognition" data-max="5">
+                      <option value=""></option><option>5</option><option>3</option><option>1</option><option>0</option>
+                    </select>
+                  </div>
+                  <div class="field"><label>Referência</label><input value="Casa · Chave · Flor" disabled /></div>
+                  <div class="field"><label>Obs.</label><input data-note="memoria-imediata" placeholder="Nº de repetições, pistas usadas..." /></div>
                 </div>
+
+                <details>
+                  <summary>Instruções – Memória imediata</summary>
+                  <p class="small" style="margin-top:8px;">
+                    1. Diga pausadamente: “Vou falar três palavras. No final, peço que você repita comigo: <strong>Casa – Chave – Flor</strong>.”<br>
+                    2. Peça para ele repetir até acertar as 3 (máx. 3 tentativas).<br>
+                    3. Registre quantas palavras lembra sem ajuda na primeira tentativa.
+                  </p>
+                </details>
+
                 <div class="score-row">
-                  <div class="field"><label>Teste do relógio</label><select data-block="cognition" data-max="5"><option value=""></option><option>5</option><option>4</option><option>3</option><option>2</option><option>1</option></select></div>
-                  <div class="field"><label>Meta</label><input value="0-5" disabled /></div>
-                  <div class="field"><label>Obs.</label><input data-note="relogio" /></div>
+                  <div class="field">
+                    <label>Memória tardia – após ~5 min</label>
+                    <select data-block="cognition" data-max="5">
+                      <option value=""></option><option>5</option><option>3</option><option>1</option><option>0</option>
+                    </select>
+                  </div>
+                  <div class="field"><label>Referência</label><input value="Lembrar Casa/Chave/Flor sem pistas" disabled /></div>
+                  <div class="field"><label>Obs.</label><input data-note="memoria-tardia" placeholder="Usou pistas categoriais? Sugestão?" /></div>
                 </div>
+
+                <details>
+                  <summary>Instruções – Memória tardia</summary>
+                  <p class="small" style="margin-top:8px;">
+                    1. Após ~5 minutos (enquanto faz outros blocos), pergunte: “Quais eram as três palavras que combinamos no início?”<br>
+                    2. Se não lembrar, pode dar pistas de categoria (ex.: “uma parte da casa”). Registre se precisou de pistas.
+                  </p>
+                </details>
+
                 <div class="score-row">
-                  <div class="field"><label>Atenção</label><select data-block="cognition" data-max="5"><option value=""></option><option>5</option><option>4</option><option>3</option><option>2</option><option>1</option></select></div>
-                  <div class="field"><label>Meta</label><input value="0-5" disabled /></div>
-                  <div class="field"><label>Obs.</label><input data-note="atencao" /></div>
+                  <div class="field">
+                    <label>Teste do relógio – 11h10</label>
+                    <select data-block="cognition" data-max="5">
+                      <option value=""></option><option>5</option><option>4</option><option>3</option><option>2</option><option>1</option>
+                    </select>
+                  </div>
+                  <div class="field"><label>Referência</label><input value="Relógio completo e horário correto" disabled /></div>
+                  <div class="field"><label>Obs.</label><input data-note="relogio" placeholder="Ex.: números fora da ordem, ponteiros invertidos..." /></div>
                 </div>
+
+                <details>
+                  <summary>Instruções – Teste do relógio</summary>
+                  <p class="small" style="margin-top:8px;">
+                    1. Entregue uma folha em branco e caneta.<br>
+                    2. Diga: “Desenhe um relógio, coloque todos os números e marque as <strong>11h10</strong>.”<br>
+                    3. Não ajude com exemplos. Avalie disposição dos números e posicionamento dos ponteiros.
+                  </p>
+                </details>
+
+                <div class="score-row">
+                  <div class="field">
+                    <label>Atenção – meses do ano ao contrário</label>
+                    <select data-block="cognition" data-max="5">
+                      <option value=""></option><option>5</option><option>4</option><option>3</option><option>2</option><option>1</option>
+                    </select>
+                  </div>
+                  <div class="field"><label>Referência</label><input value="Dezembro → ... → Janeiro" disabled /></div>
+                  <div class="field"><label>Obs.</label><input data-note="atencao" placeholder="Quantidade de erros, necessidade de ajuda..." /></div>
+                </div>
+
+                <details>
+                  <summary>Instruções – Atenção</summary>
+                  <p class="small" style="margin-top:8px;">
+                    1. Diga: “Agora, diga os meses do ano de trás para frente, começando em dezembro.”<br>
+                    2. Permaneça em silêncio, apenas estimule: “pode continuar”.<br>
+                    3. Registre erros, autocorreções e tempo excessivo.
+                  </p>
+                </details>
               </div>
 
+              <!-- BLOCO 2 MOBILIDADE -->
               <div class="block">
-                <div class="block-title"><h4>Bloco 2 – Mobilidade</h4><span class="pill">25 pts</span></div>
+                <div class="block-title">
+                  <h4>Bloco 2 – Mobilidade (máx. 25 pts)</h4>
+                  <span class="pill">🚶 Marcha e agilidade</span>
+                </div>
+
+                <details>
+                  <summary>Como preparar o ambiente</summary>
+                  <p class="small" style="margin-top:8px;">
+                    • Use uma cadeira com encosto e sem braços, encostada na parede para não deslizar.<br>
+                    • Marque 3 m no chão com fita ou cone.<br>
+                    • Garanta que o aluno esteja com calçado seguro.
+                  </p>
+                </details>
+
                 <div class="form-grid-3">
-                  <div class="field"><label>Timed Up and Go</label><select data-block="mobility"><option value=""></option><option value="8">8</option><option value="6">6</option><option value="4">4</option><option value="2">2</option></select></div>
-                  <div class="field"><label>Velocidade da caminhada</label><input type="number" min="0" max="5" step="1" data-block="mobility" /></div>
-                  <div class="field"><label>Sentar e levantar 5x</label><input type="number" min="0" max="6" step="1" data-block="mobility" /></div>
+                  <div class="field">
+                    <label>Timed Up and Go (TUG)</label>
+                    <select data-block="mobility">
+                      <option value=""></option>
+                      <option value="8">&lt; 10 s</option>
+                      <option value="6">10–12 s</option>
+                      <option value="4">13–15 s</option>
+                      <option value="2">&gt; 15 s</option>
+                    </select>
+                  </div>
+                  <div class="field">
+                    <label>Velocidade da caminhada (4 m)</label>
+                    <input type="number" min="0" max="5" step="1" data-block="mobility" placeholder="0–5 pts" />
+                  </div>
+                  <div class="field">
+                    <label>Sentar e levantar 5x</label>
+                    <input type="number" min="0" max="6" step="1" data-block="mobility" placeholder="0–6 pts" />
+                  </div>
                 </div>
-                <div class="field" style="max-width:320px"><label>Equilíbrio unipodal</label><select data-block="mobility"><option value=""></option><option value="6">6</option><option value="4">4</option><option value="2">2</option><option value="1">1</option></select></div>
+
+                <details>
+                  <summary>Instruções – TUG e testes de marcha</summary>
+                  <p class="small" style="margin-top:8px;">
+                    • TUG: “Quando eu disser já, levante da cadeira, ande até a marca, vire, volte e sente novamente, no seu ritmo seguro.” Cronometre do comando “já” até sentar de volta.<br>
+                    • Velocidade: marque 4 m, cronometre o tempo de marcha habitual. Converter para pontuação conforme protocolo interno.<br>
+                    • Sentar-levantar 5x: braços cruzados no peito, contar o tempo para completar 5 repetições.
+                  </p>
+                </details>
+
+                <div class="field" style="max-width:320px">
+                  <label>Equilíbrio unipodal</label>
+                  <select data-block="mobility">
+                    <option value=""></option>
+                    <option value="6">≥ 30 s</option>
+                    <option value="4">20–29 s</option>
+                    <option value="2">10–19 s</option>
+                    <option value="1">&lt; 10 s</option>
+                  </select>
+                </div>
+
+                <details>
+                  <summary>Instruções – Equilíbrio unipodal</summary>
+                  <p class="small" style="margin-top:8px;">
+                    1. Aluno em pé, mãos na cintura ou ao lado do corpo, próximo de apoio.<br>
+                    2. Diga: “Levante um pé do chão e mantenha o equilíbrio o máximo que conseguir. Avise se precisar apoiar.”<br>
+                    3. Cronometre até apoiar ou recolocar o pé no chão. Repita do outro lado se quiser.
+                  </p>
+                </details>
               </div>
 
+              <!-- BLOCO 3 FORÇA -->
               <div class="block">
-                <div class="block-title"><h4>Bloco 3 – Força</h4><span class="pill">20 pts</span></div>
+                <div class="block-title">
+                  <h4>Bloco 3 – Força (máx. 20 pts)</h4>
+                  <span class="pill">💪 Força funcional</span>
+                </div>
+
+                <details>
+                  <summary>Como aplicar – Força de preensão e membros inferiores</summary>
+                  <p class="small" style="margin-top:8px;">
+                    • Ajuste a pontuação do dinamômetro conforme tabelas internas por sexo e idade.<br>
+                    • Chair Stand 30s: contar quantas vezes consegue levantar e sentar em 30 segundos (braços cruzados).
+                  </p>
+                </details>
+
                 <div class="form-grid">
-                  <div class="field"><label>Dinamômetro</label><input type="number" min="0" max="10" step="1" data-block="strength" /></div>
-                  <div class="field"><label>Chair Stand 30s</label><input type="number" min="0" max="10" step="1" data-block="strength" /></div>
+                  <div class="field">
+                    <label>Dinamômetro (força de preensão)</label>
+                    <input type="number" min="0" max="10" step="1" data-block="strength" placeholder="0–10 pts, conforme referência interna" />
+                  </div>
+                  <div class="field">
+                    <label>Chair Stand 30 s</label>
+                    <input type="number" min="0" max="10" step="1" data-block="strength" placeholder="0–10 pts, nº de repetições" />
+                  </div>
                 </div>
               </div>
 
+              <!-- BLOCO 4 EQUILÍBRIO -->
               <div class="block">
-                <div class="block-title"><h4>Bloco 4 – Equilíbrio</h4><span class="pill">15 pts</span></div>
+                <div class="block-title">
+                  <h4>Bloco 4 – Equilíbrio (máx. 15 pts)</h4>
+                  <span class="pill">⚖️ Estabilidade postural</span>
+                </div>
+
+                <details>
+                  <summary>Como aplicar – Posições estáticas</summary>
+                  <p class="small" style="margin-top:8px;">
+                    • Sempre próximo de uma barra ou espaldar, garantindo segurança.<br>
+                    • Posições: pés lado a lado, semi-tandem, tandem, marcha em linha. Ajustar pontuação conforme manutenção sem apoio.
+                  </p>
+                </details>
+
                 <div class="form-grid-3">
-                  <div class="field"><label>Tandem stance</label><input type="number" min="0" max="5" step="1" data-block="balance" /></div>
-                  <div class="field"><label>Semi tandem</label><input type="number" min="0" max="5" step="1" data-block="balance" /></div>
-                  <div class="field"><label>Caminhada em linha</label><input type="number" min="0" max="5" step="1" data-block="balance" /></div>
+                  <div class="field"><label>Tandem stance</label><input type="number" min="0" max="5" step="1" data-block="balance" placeholder="0–5 pts" /></div>
+                  <div class="field"><label>Semi tandem</label><input type="number" min="0" max="5" step="1" data-block="balance" placeholder="0–5 pts" /></div>
+                  <div class="field"><label>Caminhada em linha</label><input type="number" min="0" max="5" step="1" data-block="balance" placeholder="0–5 pts" /></div>
                 </div>
               </div>
 
+              <!-- BLOCO 5 ESTILO DE VIDA -->
               <div class="block">
-                <div class="block-title"><h4>Bloco 5 – Estilo de vida</h4><span class="pill">15 pts</span></div>
+                <div class="block-title">
+                  <h4>Bloco 5 – Estilo de vida (máx. 15 pts)</h4>
+                  <span class="pill">🌿 Hábitos e proteção</span>
+                </div>
+
+                <details>
+                  <summary>Como conduzir a entrevista</summary>
+                  <p class="small" style="margin-top:8px;">
+                    • Conduza em tom de conversa, sem julgamentos.<br>
+                    • Explique que as perguntas servem para ajustar treino, rotina e suporte, não para “aprovar” ou “reprovar”.
+                  </p>
+                </details>
+
                 <div class="form-grid-3">
-                  <div class="field"><label>Sono</label><input type="number" min="0" max="3" step="1" data-block="lifestyle" /></div>
-                  <div class="field"><label>Exercício</label><input type="number" min="0" max="3" step="1" data-block="lifestyle" /></div>
-                  <div class="field"><label>Alimentação</label><input type="number" min="0" max="3" step="1" data-block="lifestyle" /></div>
-                  <div class="field"><label>Vida social</label><input type="number" min="0" max="3" step="1" data-block="lifestyle" /></div>
-                  <div class="field"><label>Humor / energia</label><input type="number" min="0" max="3" step="1" data-block="lifestyle" /></div>
+                  <div class="field"><label>Sono (≥ 7 h)</label><input type="number" min="0" max="3" step="1" data-block="lifestyle" placeholder="0–3 pts" /></div>
+                  <div class="field"><label>Exercício (≥ 150 min/sem)</label><input type="number" min="0" max="3" step="1" data-block="lifestyle" placeholder="0–3 pts" /></div>
+                  <div class="field"><label>Alimentação</label><input type="number" min="0" max="3" step="1" data-block="lifestyle" placeholder="0–3 pts" /></div>
+                  <div class="field"><label>Vida social</label><input type="number" min="0" max="3" step="1" data-block="lifestyle" placeholder="0–3 pts" /></div>
+                  <div class="field"><label>Humor / energia</label><input type="number" min="0" max="3" step="1" data-block="lifestyle" placeholder="0–3 pts" /></div>
                 </div>
               </div>
 
-              <div class="field"><label>Observações da avaliação</label><textarea id="testNotes" placeholder="Anote fatores de risco, evolução percebida e pontos de atenção."></textarea></div>
+              <div class="field">
+                <label>Observações da avaliação</label>
+                <textarea id="testNotes" placeholder="Registre fatores de risco, quedas recentes, medos relatados, evolução percebida e sugestões para o plano de treino."></textarea>
+              </div>
               <div class="btn-row no-print">
                 <button type="submit" class="btn btn-primary">Salvar teste</button>
-                <button type="button" class="btn btn-secondary" id="previewReportBtn">Gerar relatório</button>
+                <button type="button" class="btn btn-secondary" id="previewReportBtn">Pré-visualizar relatório</button>
               </div>
             </form>
           </div>
         </section>
 
+        <!-- RELATÓRIO -->
         <section id="screen-report" class="hidden">
           <div class="card panel report">
             <div class="report-head">
               <div>
-                <h3>Relatório do aluno</h3>
-                <p class="muted">Devolutiva funcional pronta para impressão e PDF.</p>
+                <h3>Relatório M50 Mente Viva</h3>
+                <p class="muted">Resumo funcional do aluno para devolutiva e acompanhamento.</p>
               </div>
               <div class="btn-row no-print">
                 <button class="btn btn-secondary" id="printBtn">Imprimir / Salvar PDF</button>
@@ -347,8 +580,8 @@
     els.testDate.value = today;
 
     function classify(total){
-      if(total >= 90) return 'Excelente Longevidade';
-      if(total >= 80) return 'Muito Bom';
+      if(total >= 90) return 'Excelente longevidade';
+      if(total >= 80) return 'Muito bom';
       if(total >= 70) return 'Bom';
       if(total >= 60) return 'Atenção';
       return 'Alto risco funcional';
@@ -407,6 +640,12 @@
       els.kpiRisk.textContent = risk;
     }
 
+    function formatDate(date){
+      if(!date) return '';
+      const [y,m,d] = date.split('-');
+      return `${d}/${m}/${y}`;
+    }
+
     function buildReport(testId){
       const test = state.tests.find(t => t.id === testId);
       if(!test) return;
@@ -432,10 +671,21 @@
               <p class="small muted" style="margin-top:8px;">Classificação: ${test.classification}</p>
             </div>
           </div>
-          <div class="notice small">Importante: o M50 Index é um protocolo de rastreamento funcional para acompanhamento da evolução dos alunos. Não constitui diagnóstico médico, psicológico ou neuropsicológico.</div>
-          <div class="scores">
-            ${metrics.map(([label,val]) => `<div class="score-box"><span class="small muted">${label}</span><strong>${val}%</strong><div class="bar" style="margin-top:10px"><span style="width:${val}%"></span></div></div>`).join('')}
+          <div class="notice small">
+            Importante: o M50 Mente Viva é um protocolo de rastreio funcional e acompanhamento de evolução.
+            Não constitui diagnóstico médico, psicológico ou neuropsicológico.
           </div>
+          <div class="scores">
+            ${metrics.map(([label,val]) => `
+              <div class="score-box">
+                <span class="small muted">${label}</span>
+                <strong>${val}%</strong>
+                <div class="bar" style="margin-top:10px"><span style="width:${val}%"></span></div>
+              </div>`).join('')}
+          </div>
+
+          <!-- AQUI VÃO ENTRAR OS GRÁFICOS NA PRÓXIMA VERSÃO -->
+
           <div class="report-grid">
             <div class="report-box">
               <h4>Dados do aluno</h4>
@@ -445,7 +695,7 @@
               <p class="small muted">CPF: ${student.cpf || 'Não informado'}</p>
             </div>
             <div class="report-box">
-              <h4>Resumo clínico-funcional</h4>
+              <h4>Resumo por domínio</h4>
               <p class="small muted" style="margin-top:12px;">Cognição: ${test.cognition}/25</p>
               <p class="small muted">Mobilidade: ${test.mobility}/25</p>
               <p class="small muted">Força: ${test.strength}/20</p>
@@ -454,28 +704,40 @@
             </div>
           </div>
           <div class="report-box">
-            <h4>Observações</h4>
+            <h4>Observações clínicas e funcionais</h4>
             <p class="small muted" style="margin-top:12px;">${test.notes || 'Sem observações registradas.'}</p>
           </div>
           <div class="report-box">
-            <h4>Histórico do aluno</h4>
+            <h4>Histórico no M50 Mente Viva</h4>
             <div class="table-wrap" style="margin-top:12px;">
               <table>
-                <thead><tr><th>Data</th><th>Total</th><th>Classificação</th><th>Cognição</th><th>Mobilidade</th><th>Força</th><th>Equilíbrio</th><th>Vida</th></tr></thead>
+                <thead>
+                  <tr>
+                    <th>Data</th><th>Total</th><th>Classificação</th>
+                    <th>Cognição</th><th>Mobilidade</th><th>Força</th><th>Equilíbrio</th><th>Vida</th>
+                  </tr>
+                </thead>
                 <tbody>
-                  ${state.tests.filter(t => t.studentId === student.id).sort((a,b)=> b.date.localeCompare(a.date)).map(t => `<tr><td>${formatDate(t.date)}</td><td>${t.total}</td><td>${t.classification}</td><td>${t.cognitionPct}%</td><td>${t.mobilityPct}%</td><td>${t.strengthPct}%</td><td>${t.balancePct}%</td><td>${t.lifestylePct}%</td></tr>`).join('')}
+                  ${state.tests
+                    .filter(t => t.studentId === student.id)
+                    .sort((a,b)=> b.date.localeCompare(a.date))
+                    .map(t => `
+                      <tr>
+                        <td>${formatDate(t.date)}</td>
+                        <td>${t.total}</td>
+                        <td>${t.classification}</td>
+                        <td>${t.cognitionPct}%</td>
+                        <td>${t.mobilityPct}%</td>
+                        <td>${t.strengthPct}%</td>
+                        <td>${t.balancePct}%</td>
+                        <td>${t.lifestylePct}%</td>
+                      </tr>`).join('')}
                 </tbody>
               </table>
             </div>
           </div>
         </div>`;
       renderScreen('report');
-    }
-
-    function formatDate(date){
-      if(!date) return '';
-      const [y,m,d] = date.split('-');
-      return `${d}/${m}/${y}`;
     }
 
     function collectTestData(){
@@ -514,7 +776,7 @@
         {id:id2,name:'Carlos Alberto Weber',birthDate:'1961-09-28',sex:'Masculino',cpf:'',phone:'(51) 99999-0002',email:'',notes:'Histórico de instabilidade postural.'}
       );
       state.tests.push(
-        {id:uid(),studentId:id1,date:today,evaluator:'Equipe M50',notes:'Boa evolução global. Manter estímulos cognitivos e progressão de força.',cognition:22,mobility:19,strength:15,balance:12,lifestyle:13,total:81,cognitionPct:88,mobilityPct:76,strengthPct:75,balancePct:80,lifestylePct:87,classification:'Muito Bom'},
+        {id:uid(),studentId:id1,date:today,evaluator:'Equipe M50',notes:'Boa evolução global. Manter estímulos cognitivos e progressão de força.',cognition:22,mobility:19,strength:15,balance:12,lifestyle:13,total:81,cognitionPct:88,mobilityPct:76,strengthPct:75,balancePct:80,lifestylePct:87,classification:'Muito bom'},
         {id:uid(),studentId:id2,date:today,evaluator:'Equipe M50',notes:'Atenção maior para equilíbrio e mobilidade.',cognition:18,mobility:14,strength:13,balance:8,lifestyle:10,total:63,cognitionPct:72,mobilityPct:56,strengthPct:65,balancePct:53,lifestylePct:67,classification:'Atenção'}
       );
     }
@@ -545,7 +807,10 @@
     els.testForm.addEventListener('submit', e => {
       e.preventDefault();
       const data = collectTestData();
-      if(!data.studentId){ alert('Selecione um aluno.'); return; }
+      if(!data.studentId){
+        alert('Selecione um aluno.');
+        return;
+      }
       state.tests.unshift({ id: uid(), ...data });
       renderKPIs();
       renderStudents(els.globalSearch.value);
@@ -555,10 +820,11 @@
 
     document.getElementById('previewReportBtn').addEventListener('click', () => {
       const data = collectTestData();
-      if(!data.studentId){ alert('Selecione um aluno para gerar a devolutiva.'); return; }
+      if(!data.studentId){
+        alert('Selecione um aluno para gerar a devolutiva.');
+        return;
+      }
       const tempId = uid();
-      const existingIndex = state.tests.findIndex(t => t.id === tempId);
-      if(existingIndex > -1) state.tests.splice(existingIndex,1);
       state.tests.unshift({ id: tempId, ...data });
       buildReport(tempId);
       state.tests.shift();
@@ -575,9 +841,9 @@
     window.prefillTestForStudent = function(studentId){
       renderScreen('new-test');
       els.testStudent.value = studentId;
-    }
+    };
 
-    window.openReport = function(testId){ buildReport(testId); }
+    window.openReport = function(testId){ buildReport(testId); };
 
     prefillSeedData();
     renderStudentOptions();
