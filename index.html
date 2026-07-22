@@ -215,9 +215,9 @@
                   <label>Sexo</label>
                   <select name="sex" required>
                     <option value="">Selecione</option>
-                    <option>Feminino</option>
-                    <option>Masculino</option>
-                    <option>Outro</option>
+                    <option value="F">Feminino</option>
+                    <option value="M">Masculino</option>
+                    <option value="O">Outro</option>
                   </select>
                 </div>
                 <div class="field"><label>CPF</label><input name="cpf" /></div>
@@ -272,7 +272,6 @@
                   </p>
                 </details>
 
-                <!-- Fluência verbal -->
                 <div class="score-row">
                   <div class="field">
                     <label>Fluência verbal – animais em 60 s</label>
@@ -295,14 +294,6 @@
                   </div>
                 </div>
 
-                <details>
-                  <summary>Instruções – Fluência verbal</summary>
-                  <p class="small" style="margin-top:8px;">
-                    Diga: “Durante 1 minuto, fale o maior número possível de <strong>animais</strong>. Pode ser qualquer animal. Comece quando eu disser já.” Conte apenas palavras diferentes. Pontue conforme faixas de quantidade.
-                  </p>
-                </details>
-
-                <!-- Memória imediata 5 palavras -->
                 <div class="score-row">
                   <div class="field">
                     <label>Memória imediata – 5 palavras</label>
@@ -325,7 +316,6 @@
                   </div>
                 </div>
 
-                <!-- Teste do relógio -->
                 <div class="score-row">
                   <div class="field">
                     <label>Teste do relógio – 11h10</label>
@@ -348,7 +338,6 @@
                   </div>
                 </div>
 
-                <!-- Memória tardia -->
                 <div class="score-row">
                   <div class="field">
                     <label>Memória tardia – após ~5 min</label>
@@ -371,7 +360,6 @@
                   </div>
                 </div>
 
-                <!-- Atenção meses -->
                 <div class="score-row">
                   <div class="field">
                     <label>Atenção – meses do ano ao contrário</label>
@@ -405,13 +393,11 @@
                 <details>
                   <summary>Objetivo e preparação</summary>
                   <p class="small" style="margin-top:8px;">
-                    • Avaliar marcha, transferências, velocidade e mudança de direção – componentes críticos para autonomia no dia a dia.<br>
-                    • Usar cadeira estável, marcação de distâncias (3 m e 4 m) e espaço livre de obstáculos.<br>
-                    • Garantir calçado seguro e supervisão próxima.
+                    • Avaliar marcha, transferências, velocidade e mudança de direção – componentes críticos para autonomia.<br>
+                    • Usar cadeira estável, marcação de distâncias (3 m e 4 m) e espaço livre de obstáculos.
                   </p>
                 </details>
 
-                <!-- 1. TUG (8 pts) -->
                 <div class="score-row">
                   <div class="field">
                     <label>1. Timed Up and Go (TUG)</label>
@@ -433,14 +419,6 @@
                   </div>
                 </div>
 
-                <details>
-                  <summary>Instruções – TUG</summary>
-                  <p class="small" style="margin-top:8px;">
-                    Diga: “Quando eu disser já, levante da cadeira, ande até a marca, vire, volte e sente novamente, no seu ritmo seguro.” Cronometre o tempo total e converta para pontos nas faixas propostas.
-                  </p>
-                </details>
-
-                <!-- 2. Velocidade 4m (6 pts) -->
                 <div class="score-row">
                   <div class="field">
                     <label>2. Velocidade de marcha – 4 m</label>
@@ -463,13 +441,12 @@
                   </div>
                 </div>
 
-                <!-- 3. Five Times Sit to Stand (6 pts) -->
                 <div class="score-row">
                   <div class="field">
                     <label>3. Five Times Sit to Stand (5xSTS)</label>
-                    <select data-block="mobility">
+                    <select id="stsScore" data-block="mobility">
                       <option value=""></option>
-                      <option value="6">6 pts – &lt;= 11 s</option>
+                      <option value="6">6 pts – ≤ 11 s</option>
                       <option value="5">5 pts – 12–14 s</option>
                       <option value="4">4 pts – 15–17 s</option>
                       <option value="2">2 pts – 18–20 s</option>
@@ -478,7 +455,7 @@
                   </div>
                   <div class="field">
                     <label>Como medir</label>
-                    <textarea class="readonly" disabled>Sentar em cadeira padrão, braços cruzados. Ao comando “já”, levantar e sentar 5 vezes o mais rápido possível, sem usar as mãos. Cronometrar do “já” até sentar após a 5ª repetição.</textarea>
+                    <textarea class="readonly" disabled>Sentar em cadeira padrão, braços cruzados. Ao comando “já”, levantar e sentar 5 vezes o mais rápido possível, sem usar as mãos. Cronometrar todo o ciclo.</textarea>
                   </div>
                   <div class="field">
                     <label>Obs.</label>
@@ -486,7 +463,6 @@
                   </div>
                 </div>
 
-                <!-- 4. Mudança de direção (5 pts) -->
                 <div class="score-row">
                   <div class="field">
                     <label>4. Mudança de direção – cone 3 m</label>
@@ -494,14 +470,14 @@
                       <option value=""></option>
                       <option value="5">5 pts – excelente (fluido, sem instabilidade)</option>
                       <option value="4">4 pts – bom (leve cautela, sem quase-queda)</option>
-                      <option value="3">3 pts – regular (passos hesitantes, leve desequilíbrio)</option>
-                      <option value="2">2 pts – ruim (instabilidade evidente, quase-queda)</option>
+                      <option value="3">3 pts – regular (passos hesitantes)</option>
+                      <option value="2">2 pts – ruim (instabilidade evidente)</option>
                       <option value="1">1 pt – incapaz sem ajuda</option>
                     </select>
                   </div>
                   <div class="field">
                     <label>Como medir</label>
-                    <textarea class="readonly" disabled>Caminhar 3 m até um cone, contornar e retornar ao ponto inicial. Observar fluidez na virada, controle do tronco, necessidade de apoio e confiança.</textarea>
+                    <textarea class="readonly" disabled>Caminhar 3 m até um cone, contornar e retornar. Observar fluidez, controle do tronco, necessidade de apoio e confiança.</textarea>
                   </div>
                   <div class="field">
                     <label>Obs.</label>
@@ -518,41 +494,69 @@
                 </div>
 
                 <details>
-                  <summary>Objetivo e lógica de pontuação</summary>
+                  <summary>Objetivo, mão e referência etária</summary>
                   <p class="small" style="margin-top:8px;">
-                    • Integra força máxima (preensão manual) e resistência de membros inferiores (Chair Stand 30 s).<br>
-                    • Você registra os valores brutos (kgf e nº de repetições).<br>
-                    • O campo “Pontuação automática” sugere que a nota vem de uma tabela interna por sexo e idade (que você pode definir depois).
+                    • Integra força máxima de preensão e resistência de membros inferiores, comparando com faixas por idade e sexo.[web:52][web:55][web:60][web:66]<br>
+                    • Registrar <strong>mão dominante</strong> e, se desejar, medir as duas mãos, usando o melhor valor para interpretação.
                   </p>
                 </details>
 
                 <div class="form-grid">
                   <div class="field">
-                    <label>Força de preensão manual (kgf)</label>
-                    <input id="grip-kg" type="number" min="0" step="0.1" placeholder="Valor bruto em kgf" />
+                    <label>Mão dominante</label>
+                    <select id="dominantHand">
+                      <option value="">Selecione</option>
+                      <option value="D">Direita</option>
+                      <option value="E">Esquerda</option>
+                    </select>
                   </div>
                   <div class="field">
-                    <label>Pontuação automática (0–10)</label>
-                    <input id="grip-score" type="number" min="0" max="10" step="1" data-block="strength" placeholder="0–10 pts, conforme tabela interna" />
+                    <label>Mediu as duas mãos?</label>
+                    <select id="bothHands">
+                      <option value="nao">Não</option>
+                      <option value="sim">Sim</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="form-grid" style="margin-top:var(--space-4);">
+                  <div class="field">
+                    <label>Preensão – mão dominante (kgf)</label>
+                    <input id="gripDominant" type="number" min="0" step="0.1" placeholder="Valor bruto em kgf" />
+                  </div>
+                  <div class="field">
+                    <label>Preensão – melhor valor (se mediu ambas)</label>
+                    <input id="gripBest" type="number" min="0" step="0.1" placeholder="Maior kgf medido (opcional)" />
+                  </div>
+                </div>
+
+                <div class="form-grid" style="margin-top:var(--space-4);">
+                  <div class="field">
+                    <label>Pontuação automática preensão (0–10)</label>
+                    <input id="gripScore" type="number" min="0" max="10" step="1" data-block="strength" readonly placeholder="Calculado pelo sistema" />
+                  </div>
+                  <div class="field">
+                    <label>Comentário</label>
+                    <input id="gripComment" placeholder="Ex.: força acima/abaixo da média para a idade" />
                   </div>
                 </div>
 
                 <div class="form-grid" style="margin-top:var(--space-4);">
                   <div class="field">
                     <label>Chair Stand 30 s – repetições</label>
-                    <input id="cs-reps" type="number" min="0" step="1" placeholder="Nº de repetições em 30 s" />
+                    <input id="csReps" type="number" min="0" step="1" placeholder="Nº de repetições em 30 s" />
                   </div>
                   <div class="field">
-                    <label>Pontuação automática (0–10)</label>
-                    <input id="cs-score" type="number" min="0" max="10" step="1" data-block="strength" placeholder="0–10 pts, conforme tabela interna" />
+                    <label>Pontuação automática Chair Stand (0–10)</label>
+                    <input id="csScore" type="number" min="0" max="10" step="1" data-block="strength" readonly placeholder="Calculado pelo sistema" />
                   </div>
                 </div>
 
                 <details>
                   <summary>Instruções – Preensão e Chair Stand</summary>
                   <p class="small" style="margin-top:8px;">
-                    • Preensão: sentado ou em pé, ombro neutro, cotovelo 90°, dinamômetro ajustado à mão. Fazer 2–3 tentativas, registrar o melhor valor em kgf.<br>
-                    • Chair Stand: sentado em cadeira padrão, braços cruzados. Contar quantas vezes levanta e senta em 30 s. Converter kgf e repetições em notas de 0 a 10 usando a mesma tabela sempre.
+                    • Preensão: sentado/em pé, ombro neutro, cotovelo 90°, dinamômetro ajustado à mão dominante (e depois à outra, se desejar). 2–3 tentativas; registrar melhor valor em kgf.[web:52][web:55]<br>
+                    • Chair Stand: sentado em cadeira padrão, braços cruzados. Contar quantas vezes levanta e senta em 30 s. O sistema converte kgf e repetições em notas de 0 a 10 conforme faixas por idade.
                   </p>
                 </details>
               </div>
@@ -565,34 +569,49 @@
                 </div>
 
                 <details>
-                  <summary>Descrição e preparação</summary>
+                  <summary>Descrição e referência etária</summary>
                   <p class="small" style="margin-top:8px;">
-                    • Avalia a capacidade de manter o centro de massa dentro da base de suporte em posições desafiadoras.<br>
-                    • Realizar sempre próximo a uma barra ou espaldar, com supervisão e instrução clara sobre segurança.
+                    • Mede capacidade de manter equilíbrio em semi-tandem, tandem e apoio unipodal, com tempos comparados por idade.[web:54][web:61][web:64]<br>
+                    • Sempre próximo a apoio, com instrução clara sobre segurança.
                   </p>
                 </details>
 
                 <div class="form-grid-3">
                   <div class="field">
-                    <label>Semi-tandem (0–5 pts)</label>
-                    <input type="number" min="0" max="5" step="1" data-block="balance" placeholder="0–5 pts, tempo/qualidade" />
+                    <label>Semi-tandem – tempo (s)</label>
+                    <input id="semiTime" type="number" min="0" step="1" placeholder="Segundos" />
                   </div>
                   <div class="field">
-                    <label>Tandem (0–5 pts)</label>
-                    <input type="number" min="0" max="5" step="1" data-block="balance" placeholder="0–5 pts" />
+                    <label>Tandem – tempo (s)</label>
+                    <input id="tandemTime" type="number" min="0" step="1" placeholder="Segundos" />
                   </div>
                   <div class="field">
-                    <label>Apoio unipodal (0–5 pts)</label>
-                    <input type="number" min="0" max="5" step="1" data-block="balance" placeholder="0–5 pts" />
+                    <label>Unipodal – tempo (s)</label>
+                    <input id="uniTime" type="number" min="0" step="1" placeholder="Segundos" />
+                  </div>
+                </div>
+
+                <div class="form-grid-3" style="margin-top:var(--space-4);">
+                  <div class="field">
+                    <label>Pontuação semi-tandem (0–5)</label>
+                    <input id="semiScore" type="number" min="0" max="5" step="1" data-block="balance" readonly placeholder="Automático por idade" />
+                  </div>
+                  <div class="field">
+                    <label>Pontuação tandem (0–5)</label>
+                    <input id="tandemScore" type="number" min="0" max="5" step="1" data-block="balance" readonly placeholder="Automático por idade" />
+                  </div>
+                  <div class="field">
+                    <label>Pontuação unipodal (0–5)</label>
+                    <input id="uniScore" type="number" min="0" max="5" step="1" data-block="balance" readonly placeholder="Automático por idade" />
                   </div>
                 </div>
 
                 <details>
                   <summary>Instruções – Semi-tandem, Tandem e Unipodal</summary>
                   <p class="small" style="margin-top:8px;">
-                    • Semi-tandem: um pé parcialmente à frente do outro, calcanhar na altura do meio do outro pé. Avaliar tempo sem apoio nem passos.<br>
-                    • Tandem: calcanhar de um pé encostado na ponta do outro pé (pés em linha). Avaliar tempo sem apoio.<br>
-                    • Unipodal: em pé sobre um pé, outro elevado. Avaliar tempo sem apoio e sem grande oscilação. Converter tempos/qualidade em notas de 0 a 5 conforme protocolo interno.
+                    • Semi-tandem: um pé parcialmente à frente do outro. Cronometrar até apoiar ou sair da posição.<br>
+                    • Tandem: pés em linha (calcanhar encostado na ponta do outro pé). Cronometrar da mesma forma.<br>
+                    • Unipodal: em pé sobre um pé, outro elevado. Cronometrar até apoiar ou perder alinhamento claro.[web:54][web:61][web:64]
                   </p>
                 </details>
               </div>
@@ -607,8 +626,8 @@
                 <details>
                   <summary>Descrição geral</summary>
                   <p class="small" style="margin-top:8px;">
-                    • Avalia fatores de “reserva” associados a envelhecimento saudável: sono, exercício, nutrição, participação social e cognição ativa.<br>
-                    • Escala 0–3 em cada item, usando sempre a mesma régua para facilitar comparação ao longo do tempo.
+                    • Avalia fatores de reserva: sono, exercício, nutrição, participação social e cognição ativa.<br>
+                    • Escala 0–3 em cada item, sempre com a mesma régua para comparar ao longo do tempo.
                   </p>
                 </details>
 
@@ -654,7 +673,7 @@
             <div class="report-head">
               <div>
                 <h3>Relatório M50 Mente Viva</h3>
-                <p class="muted">Resumo funcional por domínio, com classificação qualitativa.</p>
+                <p class="muted">Resumo funcional por domínio, com classificação qualitativa e idades equivalentes.</p>
               </div>
               <div class="btn-row no-print">
                 <button class="btn btn-secondary" id="printBtn">Imprimir / Salvar PDF</button>
@@ -695,7 +714,20 @@
       kpiStudents: document.getElementById('kpiStudents'),
       kpiTests: document.getElementById('kpiTests'),
       kpiAverage: document.getElementById('kpiAverage'),
-      kpiRisk: document.getElementById('kpiRisk')
+      kpiRisk: document.getElementById('kpiRisk'),
+      dominantHand: document.getElementById('dominantHand'),
+      bothHands: document.getElementById('bothHands'),
+      gripDominant: document.getElementById('gripDominant'),
+      gripBest: document.getElementById('gripBest'),
+      gripScore: document.getElementById('gripScore'),
+      csReps: document.getElementById('csReps'),
+      csScore: document.getElementById('csScore'),
+      semiTime: document.getElementById('semiTime'),
+      tandemTime: document.getElementById('tandemTime'),
+      uniTime: document.getElementById('uniTime'),
+      semiScore: document.getElementById('semiScore'),
+      tandemScore: document.getElementById('tandemScore'),
+      uniScore: document.getElementById('uniScore')
     };
 
     const uid = () => crypto.randomUUID ? crypto.randomUUID() : String(Date.now() + Math.random());
@@ -722,6 +754,244 @@
 
     function sumInputs(selector){
       return [...document.querySelectorAll(selector)].reduce((acc, el) => acc + (Number(el.value) || 0), 0);
+    }
+
+    function getAge(dateStr){
+      if(!dateStr) return null;
+      const [y,m,d] = dateStr.split('-').map(Number);
+      const birth = new Date(y, m-1, d);
+      const diff = Date.now() - birth.getTime();
+      const ageDt = new Date(diff);
+      return Math.abs(ageDt.getUTCFullYear() - 1970);
+    }
+
+    const ageBands = [
+      {min:50, max:59, key:'50_59'},
+      {min:60, max:69, key:'60_69'},
+      {min:70, max:79, key:'70_79'},
+      {min:80, max:120, key:'80_plus'}
+    ];
+
+    function getAgeBand(age){
+      if(age == null) return null;
+      const band = ageBands.find(b => age >= b.min && age <= b.max);
+      return band ? band.key : null;
+    }
+
+    // Faixas aproximadas v1 – ajustar depois conforme sua população
+    const gripCutoffs = {
+      F: {
+        '50_59': [
+          {min:26, score:10},
+          {min:22, score:8},
+          {min:18, score:6},
+          {min:14, score:4},
+          {min:0,  score:2}
+        ],
+        '60_69': [
+          {min:24, score:10},
+          {min:20, score:8},
+          {min:16, score:6},
+          {min:12, score:4},
+          {min:0,  score:2}
+        ],
+        '70_79': [
+          {min:22, score:10},
+          {min:18, score:8},
+          {min:14, score:6},
+          {min:10, score:4},
+          {min:0,  score:2}
+        ],
+        '80_plus': [
+          {min:20, score:10},
+          {min:16, score:8},
+          {min:12, score:6},
+          {min:8,  score:4},
+          {min:0,  score:2}
+        ]
+      },
+      M: {
+        '50_59': [
+          {min:40, score:10},
+          {min:34, score:8},
+          {min:28, score:6},
+          {min:22, score:4},
+          {min:0,  score:2}
+        ],
+        '60_69': [
+          {min:38, score:10},
+          {min:32, score:8},
+          {min:26, score:6},
+          {min:20, score:4},
+          {min:0,  score:2}
+        ],
+        '70_79': [
+          {min:34, score:10},
+          {min:28, score:8},
+          {min:22, score:6},
+          {min:16, score:4},
+          {min:0,  score:2}
+        ],
+        '80_plus': [
+          {min:30, score:10},
+          {min:24, score:8},
+          {min:18, score:6},
+          {min:12, score:4},
+          {min:0,  score:2}
+        ]
+      }
+    };
+
+    const stsCutoffs = {
+      '50_59': [
+        {max:11, score:10},
+        {max:14, score:8},
+        {max:17, score:6},
+        {max:20, score:4},
+        {max:999, score:2}
+      ],
+      '60_69': [
+        {max:12, score:10},
+        {max:15, score:8},
+        {max:18, score:6},
+        {max:22, score:4},
+        {max:999, score:2}
+      ],
+      '70_79': [
+        {max:14, score:10},
+        {max:18, score:8},
+        {max:22, score:6},
+        {max:26, score:4},
+        {max:999, score:2}
+      ],
+      '80_plus': [
+        {max:16, score:10},
+        {max:20, score:8},
+        {max:24, score:6},
+        {max:28, score:4},
+        {max:999, score:2}
+      ]
+    };
+
+    const balanceCutoffs = {
+      semi: {
+        '50_59': [
+          {min:30, score:5},
+          {min:20, score:4},
+          {min:10, score:3},
+          {min:5,  score:2},
+          {min:0,  score:1}
+        ],
+        '60_69': [
+          {min:25, score:5},
+          {min:15, score:4},
+          {min:8,  score:3},
+          {min:4,  score:2},
+          {min:0,  score:1}
+        ],
+        '70_79': [
+          {min:20, score:5},
+          {min:12, score:4},
+          {min:6,  score:3},
+          {min:3,  score:2},
+          {min:0,  score:1}
+        ],
+        '80_plus': [
+          {min:15, score:5},
+          {min:8,  score:4},
+          {min:4,  score:3},
+          {min:2,  score:2},
+          {min:0,  score:1}
+        ]
+      },
+      tandem: {
+        '50_59': [
+          {min:30, score:5},
+          {min:20, score:4},
+          {min:10, score:3},
+          {min:5,  score:2},
+          {min:0,  score:1}
+        ],
+        '60_69': [
+          {min:25, score:5},
+          {min:15, score:4},
+          {min:8,  score:3},
+          {min:4,  score:2},
+          {min:0,  score:1}
+        ],
+        '70_79': [
+          {min:20, score:5},
+          {min:12, score:4},
+          {min:6,  score:3},
+          {min:3,  score:2},
+          {min:0,  score:1}
+        ],
+        '80_plus': [
+          {min:15, score:5},
+          {min:8,  score:4},
+          {min:4,  score:3},
+          {min:2,  score:2},
+          {min:0,  score:1}
+        ]
+      },
+      uni: {
+        '50_59': [
+          {min:30, score:5},
+          {min:20, score:4},
+          {min:10, score:3},
+          {min:5,  score:2},
+          {min:0,  score:1}
+        ],
+        '60_69': [
+          {min:25, score:5},
+          {min:15, score:4},
+          {min:8,  score:3},
+          {min:4,  score:2},
+          {min:0,  score:1}
+        ],
+        '70_79': [
+          {min:20, score:5},
+          {min:12, score:4},
+          {min:6,  score:3},
+          {min:3,  score:2},
+          {min:0,  score:1}
+        ],
+        '80_plus': [
+          {min:15, score:5},
+          {min:8,  score:4},
+          {min:4,  score:3},
+          {min:2,  score:2},
+          {min:0,  score:1}
+        ]
+      }
+    };
+
+    function scoreGrip(age, sex, kgf){
+      if(!age || !sex || !kgf) return 0;
+      const band = getAgeBand(age);
+      const sexKey = sex === 'M' ? 'M' : 'F';
+      const table = gripCutoffs[sexKey][band];
+      if(!table) return 0;
+      const row = table.find(r => kgf >= r.min);
+      return row ? row.score : 0;
+    }
+
+    function scoreSTS(age, seconds){
+      if(!age || !seconds) return 0;
+      const band = getAgeBand(age);
+      const table = stsCutoffs[band];
+      if(!table) return 0;
+      const row = table.find(r => seconds <= r.max);
+      return row ? row.score : 0;
+    }
+
+    function scoreBalance(age, seconds, type){
+      if(!age || seconds == null) return 0;
+      const band = getAgeBand(age);
+      const table = balanceCutoffs[type][band];
+      if(!table) return 0;
+      const row = table.find(r => seconds >= r.min);
+      return row ? row.score : 0;
     }
 
     function renderScreen(name){
@@ -777,6 +1047,21 @@
       return `${d}/${m}/${y}`;
     }
 
+    function computeAgesEquivalent(age, cogPct, physPct, resPct){
+      function ageShift(pct){
+        if(pct >= 90) return -5;
+        if(pct >= 80) return -2;
+        if(pct >= 70) return 0;
+        if(pct >= 60) return 5;
+        return 10;
+      }
+      if(!age) return {cognitiveAge:null, physicalAge:null, reserveAge:null};
+      const cog = Math.max(50, age + ageShift(cogPct));
+      const phys = Math.max(50, age + ageShift(physPct));
+      const res = Math.max(50, age + ageShift(resPct));
+      return {cognitiveAge:cog, physicalAge:phys, reserveAge:res};
+    }
+
     function buildReport(testId){
       const test = state.tests.find(t => t.id === testId);
       if(!test) return;
@@ -784,11 +1069,21 @@
       state.selectedTestId = testId;
       state.selectedStudentId = student.id;
 
+      const age = getAge(student.birthDate);
       const cognitionPct = percent(test.cognition,25);
       const mobilityPct = percent(test.mobility,25);
       const strengthPct = percent(test.strength,20);
       const balancePct = percent(test.balance,15);
       const lifestylePct = percent(test.lifestyle,15);
+
+      const physicalPct = Math.round((mobilityPct + strengthPct + balancePct) / 3) || 0;
+      const {cognitiveAge, physicalAge, reserveAge} = computeAgesEquivalent(
+        age,
+        cognitionPct,
+        physicalPct,
+        lifestylePct
+      );
+
       const domains = [
         ['🧠 Domínio Cognitivo', cognitionPct, classifyDomain(cognitionPct)],
         ['🚶 Mobilidade Funcional', mobilityPct, classifyDomain(mobilityPct)],
@@ -813,6 +1108,17 @@
             Importante: o M50 Mente Viva é um índice de longevidade funcional para acompanhamento da evolução.
             Não constitui diagnóstico médico, psicológico ou neuropsicológico.
           </div>
+
+          <div class="report-box">
+            <h4>Idade cronológica x idades funcionais</h4>
+            <p class="small muted" style="margin-top:12px;">
+              Idade cronológica: ${age ? age + ' anos' : 'não informada'}<br>
+              Idade cognitiva aproximada: ${cognitiveAge ? cognitiveAge + ' anos' : '—'}<br>
+              Idade física aproximada (mobilidade/força/postural): ${physicalAge ? physicalAge + ' anos' : '—'}<br>
+              Idade de reserva de saúde: ${reserveAge ? reserveAge + ' anos' : '—'}
+            </p>
+          </div>
+
           <div class="scores">
             ${domains.map(([label,pct,cls]) => `
               <div class="score-box">
@@ -877,12 +1183,54 @@
       renderScreen('report');
     }
 
+    function computeAutoStrengthAndBalance(){
+      const student = state.students.find(s => s.id === els.testStudent.value);
+      if(!student) return;
+      const age = getAge(student.birthDate);
+      const sex = student.sex;
+
+      const bestGrip = Number(els.gripBest.value) || Number(els.gripDominant.value) || 0;
+      const gripScoreVal = scoreGrip(age, sex, bestGrip);
+      els.gripScore.value = gripScoreVal || '';
+
+      const stsField = document.getElementById('stsScore');
+      if(stsField && stsField.value){
+        // se você quiser vincular diretamente ao cut-off por idade, poderia substituir o select por campo de segundos.
+      }
+
+      const stsSecondsSelect = document.getElementById('stsScore');
+      // Mantemos o 5xSTS como select manual neste v1, porque já tem faixas.
+
+      const csReps = Number(els.csReps.value) || 0;
+      let csAuto = 0;
+      if(age){
+        const band = getAgeBand(age);
+        if(band){
+          if(csReps >= 15) csAuto = 10;
+          else if(csReps >= 12) csAuto = 8;
+          else if(csReps >= 9) csAuto = 6;
+          else if(csReps >= 6) csAuto = 4;
+          else if(csReps > 0) csAuto = 2;
+        }
+      }
+      els.csScore.value = csAuto || '';
+
+      const semiTime = Number(els.semiTime.value) || null;
+      const tandemTime = Number(els.tandemTime.value) || null;
+      const uniTime = Number(els.uniTime.value) || null;
+
+      els.semiScore.value = semiTime != null && semiTime !== 0 ? scoreBalance(age, semiTime, 'semi') : '';
+      els.tandemScore.value = tandemTime != null && tandemTime !== 0 ? scoreBalance(age, tandemTime, 'tandem') : '';
+      els.uniScore.value = uniTime != null && uniTime !== 0 ? scoreBalance(age, uniTime, 'uni') : '';
+    }
+
     function collectTestData(){
-      const cognition = sumInputs('[data-block="cognition"]');   // máx 25
-      const mobility = sumInputs('[data-block="mobility"]');     // máx 25
-      const strength = sumInputs('[data-block="strength"]');     // máx 20
-      const balance  = sumInputs('[data-block="balance"]');      // máx 15
-      const lifestyle= sumInputs('[data-block="lifestyle"]');    // máx 15
+      computeAutoStrengthAndBalance();
+      const cognition = sumInputs('[data-block="cognition"]');   // 25
+      const mobility = sumInputs('[data-block="mobility"]');     // 25
+      const strength = sumInputs('[data-block="strength"]');     // 20
+      const balance  = sumInputs('[data-block="balance"]');      // 15
+      const lifestyle= sumInputs('[data-block="lifestyle"]');    // 15
       const total = cognition + mobility + strength + balance + lifestyle;
       return {
         studentId: els.testStudent.value,
@@ -909,12 +1257,12 @@
       const id1 = uid();
       const id2 = uid();
       state.students.push(
-        {id:id1,name:'Maria Helena Lopes',birthDate:'1958-04-12',sex:'Feminino',cpf:'',phone:'(51) 99999-0001',email:'',notes:'Treina 3x por semana.'},
-        {id:id2,name:'Carlos Alberto Weber',birthDate:'1961-09-28',sex:'Masculino',cpf:'',phone:'(51) 99999-0002',email:'',notes:'Histórico de instabilidade postural.'}
+        {id:id1,name:'Maria Helena Lopes',birthDate:'1958-04-12',sex:'F',cpf:'',phone:'(51) 99999-0001',email:'',notes:'Treina 3x por semana.'},
+        {id:id2,name:'Carlos Alberto Weber',birthDate:'1961-09-28',sex:'M',cpf:'',phone:'(51) 99999-0002',email:'',notes:'Histórico de instabilidade postural.'}
       );
       state.tests.push(
-        {id:uid(),studentId:id1,date:today,evaluator:'Equipe M50',notes:'Boa evolução global. Manter estímulos cognitivos e progressão de força.',cognition:22,mobility:19,strength:15,balance:12,lifestyle:13,total:81,cognitionPct:88,mobilityPct:76,strengthPct:75,balancePct:80,lifestylePct:87,classification:classifyGlobal(81)},
-        {id:uid(),studentId:id2,date:today,evaluator:'Equipe M50',notes:'Atenção maior para mobilidade e controle postural.',cognition:18,mobility:14,strength:13,balance:8,lifestyle:10,total:63,cognitionPct:72,mobilityPct:56,strengthPct:65,balancePct:53,lifestylePct:67,classification:classifyGlobal(63)}
+        {id:uid(),studentId:id1,date:today,evaluator:'Equipe M50',notes:'Boa evolução global. Manter estímulos cognitivos e progressão de força.',cognition:22,mobility:19,strength:15,balance:12,lifestyle:13,total:81,classification:classifyGlobal(81)},
+        {id:uid(),studentId:id2,date:today,evaluator:'Equipe M50',notes:'Atenção maior para mobilidade e controle postural.',cognition:18,mobility:14,strength:13,balance:8,lifestyle:10,total:63,classification:classifyGlobal(63)}
       );
     }
 
@@ -939,6 +1287,10 @@
       renderStudents(els.globalSearch.value);
       renderKPIs();
       renderScreen('students');
+    });
+
+    els.testForm && els.testForm.addEventListener('input', () => {
+      computeAutoStrengthAndBalance();
     });
 
     els.testForm && els.testForm.addEventListener('submit', e => {
