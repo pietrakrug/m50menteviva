@@ -99,8 +99,6 @@
     details summary{cursor:pointer;font-size:var(--text-sm);font-weight:700;color:var(--color-text-muted);list-style:none}
     details summary::-webkit-details-marker{display:none}
     details[open]{background:var(--color-surface-offset)}
-    .right{margin-left:auto}
-    .danger{color:var(--color-error)}
     .tagline{font-size:var(--text-sm);color:var(--color-text-muted)}
     @media (max-width: 1100px){
       .hero,.grid-2,.report-grid{grid-template-columns:1fr}
@@ -150,7 +148,7 @@
       <header class="topbar no-print">
         <div>
           <h1 style="font-size:var(--text-xl);">M50 Mente Viva</h1>
-          <p class="tagline">Ferramenta interna do Espaço M50 para acompanhar cognição, mobilidade e autonomia.</p>
+          <p class="tagline">Índice integrado de longevidade funcional para o Espaço M50.</p>
         </div>
         <div class="toolbar">
           <input id="globalSearch" class="search" placeholder="Buscar por nome, CPF ou telefone" />
@@ -164,19 +162,20 @@
           <div class="hero card">
             <div>
               <span class="pill">Protocolo interno · 50+</span>
-              <h2 style="font-size:var(--text-xl);margin:12px 0;">Visão rápida da saúde funcional dos alunos do M50.</h2>
-              <p class="muted">Aqui você registra o teste M50 Mente Viva, acompanha a evolução e identifica cedo quem precisa de mais atenção.</p>
+              <h2 style="font-size:var(--text-xl);margin:12px 0;">Cinco domínios para enxergar a autonomia real do aluno.</h2>
+              <p class="muted">O M50 Mente Viva integra cognição, mobilidade, força, controle postural e reserva de saúde em um índice único (0–100).</p>
               <div class="btn-row" style="margin-top:20px;">
                 <button class="btn btn-primary" data-screen-link="new-test">Novo teste</button>
                 <button class="btn btn-secondary" data-screen-link="students">Histórico de alunos</button>
               </div>
             </div>
             <div class="hero-right">
-              <h3 style="font-size:var(--text-lg);margin-bottom:8px;">Fluxo de uso</h3>
-              <p class="small muted">1. Cadastrar o aluno uma única vez.</p>
-              <p class="small muted">2. Aplicar o protocolo em 5 blocos guiados.</p>
-              <p class="small muted">3. Salvar o teste e gerar o relatório.</p>
-              <p class="small muted">4. Imprimir ou salvar em PDF para discussão com o aluno.</p>
+              <h3 style="font-size:var(--text-lg);margin-bottom:8px;">Domínios avaliados</h3>
+              <p class="small muted">🧠 Domínio Cognitivo – atenção, memória e organização mental.</p>
+              <p class="small muted">🚶 Mobilidade Funcional – deslocamento, velocidade e mudança de direção.</p>
+              <p class="small muted">💪 Força e Potência Muscular – força de preensão e membros inferiores.</p>
+              <p class="small muted">⚖️ Controle Postural – estabilidade em posições desafiadoras.</p>
+              <p class="small muted">🌿 Reserva de Saúde – hábitos e cognição ativa que protegem a autonomia.</p>
             </div>
           </div>
           <div class="kpis">
@@ -246,9 +245,9 @@
             <div class="student-header">
               <div>
                 <h3>Novo teste M50 Mente Viva</h3>
-                <p class="muted">Siga as instruções em cada bloco. O sistema calcula o índice final automaticamente.</p>
+                <p class="muted">Siga as instruções em cada domínio. O índice final é calculado automaticamente.</p>
               </div>
-              <span class="pill">Escala 0–100</span>
+              <span class="pill">Total 0–100 pts</span>
             </div>
             <form id="testForm" class="report" style="margin-top:20px;">
               <div class="form-grid-3">
@@ -257,33 +256,33 @@
                 <div class="field"><label>Avaliador</label><input id="evaluator" placeholder="Nome do profissional" /></div>
               </div>
 
-              <!-- BLOCO 1 COGNIÇÃO -->
+              <!-- DOMÍNIO 1 – COGNITIVO -->
               <div class="block">
                 <div class="block-title">
-                  <h4>Bloco 1 – Cognição (máx. 25 pts)</h4>
-                  <span class="pill">🧠 Funções superiores</span>
+                  <h4>🧠 Domínio Cognitivo (máx. 25 pts)</h4>
+                  <span class="pill">Atenção, memória e organização temporal</span>
                 </div>
 
                 <details>
-                  <summary>Como aplicar este bloco</summary>
+                  <summary>Como aplicar este domínio</summary>
                   <p class="small" style="margin-top:8px;">
                     • Ambiente calmo, com óculos/aparelho se necessários.<br>
-                    • Explique: “Vou propor algumas tarefas rápidas de memória e atenção. Não é prova, é só pra conhecer melhor como você está hoje.”<br>
-                    • Ordem sugerida: Fluência verbal → Memória imediata → (aplicar outros blocos) → Teste do relógio → Memória tardia → Meses ao contrário.
+                    • Explique: “Vou propor algumas tarefas rápidas de memória e atenção. Não é prova, é pra entender como você está hoje.”<br>
+                    • Ordem sugerida: Fluência verbal → Memória imediata → (outros domínios) → Relógio → Memória tardia → Meses ao contrário.
                   </p>
                 </details>
 
-                <!-- FLUÊNCIA VERBAL -->
+                <!-- Fluência verbal -->
                 <div class="score-row">
                   <div class="field">
                     <label>Fluência verbal – animais em 60 s</label>
-                    <select id="score-fluencia" data-block="cognition" data-max="5">
+                    <select data-block="cognition" data-max="5">
                       <option value="">Pontuação</option>
                       <option value="5">5 pts – ≥ 20 animais</option>
-                      <option value="4">4 pts – 16 a 19 animais</option>
-                      <option value="3">3 pts – 13 a 15 animais</option>
-                      <option value="2">2 pts – 10 a 12 animais</option>
-                      <option value="1">1 pt – &lt; 10 animais</option>
+                      <option value="4">4 pts – 16 a 19</option>
+                      <option value="3">3 pts – 13 a 15</option>
+                      <option value="2">2 pts – 10 a 12</option>
+                      <option value="1">1 pt – &lt; 10</option>
                     </select>
                   </div>
                   <div class="field">
@@ -292,35 +291,28 @@
                   </div>
                   <div class="field">
                     <label>Obs.</label>
-                    <input data-note="fluencia" placeholder="Pausas longas, repetições, dificuldade de iniciar..." />
+                    <input data-note="fluencia" placeholder="Pausas, repetições, dificuldade de iniciar..." />
                   </div>
                 </div>
 
                 <details>
-                  <summary>Instruções e pontuação – Fluência verbal</summary>
+                  <summary>Instruções – Fluência verbal</summary>
                   <p class="small" style="margin-top:8px;">
-                    1. Diga: “Durante 1 minuto, fale o maior número possível de <strong>animais</strong>. Pode ser qualquer animal. Comece quando eu disser já.”<br>
-                    2. Inicie o cronômetro e conte apenas palavras diferentes (não conte repetições).<br>
-                    3. Pontue:<br>
-                    • 5 pts: 20 ou mais animais.<br>
-                    • 4 pts: 16 a 19 animais.<br>
-                    • 3 pts: 13 a 15 animais.<br>
-                    • 2 pts: 10 a 12 animais.<br>
-                    • 1 pt: menos de 10 animais.
+                    Diga: “Durante 1 minuto, fale o maior número possível de <strong>animais</strong>. Pode ser qualquer animal. Comece quando eu disser já.” Conte apenas palavras diferentes. Pontue conforme faixas de quantidade.
                   </p>
                 </details>
 
-                <!-- MEMÓRIA IMEDIATA (5 PALAVRAS) -->
+                <!-- Memória imediata 5 palavras -->
                 <div class="score-row">
                   <div class="field">
                     <label>Memória imediata – 5 palavras</label>
-                    <select id="score-mem-imediata" data-block="cognition" data-max="5">
+                    <select data-block="cognition" data-max="5">
                       <option value=""></option>
-                      <option value="5">5 pts – lembra 5 palavras</option>
-                      <option value="4">4 pts – lembra 4 palavras</option>
-                      <option value="3">3 pts – lembra 3 palavras</option>
-                      <option value="1">1 pt – lembra 1–2 palavras</option>
-                      <option value="0">0 pt – não lembra nenhuma</option>
+                      <option value="5">5 pts – lembra 5</option>
+                      <option value="4">4 pts – lembra 4</option>
+                      <option value="3">3 pts – lembra 3</option>
+                      <option value="1">1 pt – lembra 1–2</option>
+                      <option value="0">0 pt – nenhuma</option>
                     </select>
                   </div>
                   <div class="field">
@@ -329,350 +321,324 @@
                   </div>
                   <div class="field">
                     <label>Obs.</label>
-                    <input data-note="memoria-imediata" placeholder="Nº de repetições necessárias, pistas, distrações..." />
+                    <input data-note="memoria-imediata" placeholder="Nº de repetições, distrações..." />
                   </div>
                 </div>
 
-                <details>
-                  <summary>Instruções e pontuação – Memória imediata</summary>
-                  <p class="small" style="margin-top:8px;">
-                    1. Diga pausadamente: “Vou falar cinco palavras. No final, peço que você repita comigo: <strong>Casa – Chave – Flor – Janela – Jardim</strong>.”<br>
-                    2. Peça para ele repetir. Se errar, repita a lista no mesmo ritmo, até 3 tentativas.<br>
-                    3. Registre quantas palavras ele consegue repetir <strong>sem ajuda</strong> na primeira tentativa e pontue:<br>
-                    • 5 pts: lembra as 5 palavras.<br>
-                    • 4 pts: lembra 4 palavras.<br>
-                    • 3 pts: lembra 3 palavras.<br>
-                    • 1 pt: lembra 1 ou 2 palavras.<br>
-                    • 0 pt: não lembra nenhuma.
-                  </p>
-                </details>
-
-                <!-- TESTE DO RELÓGIO -->
+                <!-- Teste do relógio -->
                 <div class="score-row">
                   <div class="field">
                     <label>Teste do relógio – 11h10</label>
-                    <select id="score-relogio" data-block="cognition" data-max="5">
+                    <select data-block="cognition" data-max="5">
                       <option value=""></option>
-                      <option value="5">5 pts – desenho completo, números e horário corretos</option>
-                      <option value="4">4 pts – pequenos erros (discretos, não funcionais)</option>
+                      <option value="5">5 pts – desenho completo e coerente</option>
+                      <option value="4">4 pts – pequenos erros</option>
                       <option value="3">3 pts – erros moderados</option>
                       <option value="2">2 pts – muitos erros</option>
-                      <option value="1">1 pt – incapaz de executar</option>
+                      <option value="1">1 pt – incapaz</option>
                     </select>
                   </div>
                   <div class="field">
                     <label>Referência</label>
-                    <textarea class="readonly" disabled>Círculo reconhecível, números de 1 a 12 bem distribuídos e dois ponteiros marcando claramente 11h10.</textarea>
+                    <textarea class="readonly" disabled>Círculo reconhecível, números de 1 a 12 bem distribuídos e ponteiros indicando 11h10.</textarea>
                   </div>
                   <div class="field">
                     <label>Obs.</label>
-                    <input data-note="relogio" placeholder="Nºs fora de ordem, aglomerados, ponteiros trocados..." />
+                    <input data-note="relogio" placeholder="Nºs fora de ordem, ponteiros trocados..." />
                   </div>
                 </div>
 
-                <details>
-                  <summary>Instruções e pontuação – Teste do relógio</summary>
-                  <p class="small" style="margin-top:8px;">
-                    1. Entregue folha em branco e caneta e diga: “Desenhe um relógio, coloque todos os números e marque as <strong>11 horas e 10 minutos</strong>.”<br>
-                    2. Não dê exemplos de relógio. Apenas repita o enunciado se houver dúvida auditiva ou de compreensão.<br>
-                    3. Pontuação:<br>
-                    • 5 pts: círculo bem definido, números 1–12 em posição sequencial e ponteiros indicando 11h10 (ponteiro das horas próximo do 11, dos minutos no 2).<br>
-                    • 4 pts: pequenos desvios (algum número levemente fora de posição, ponteiro não exatamente no ponto) mas a leitura de 11h10 é clara.<br>
-                    • 3 pts: erros moderados – falta de alguns números, espaçamentos muito irregulares, ponteiros pouco coerentes com 11h10.<br>
-                    • 2 pts: muitos erros – não organiza números em forma de relógio, horário impossível de reconhecer.<br>
-                    • 1 pt: não consegue completar a tarefa mesmo com repetição da instrução.
-                  </p>
-                </details>
-
-                <!-- MEMÓRIA TARDIA -->
+                <!-- Memória tardia -->
                 <div class="score-row">
                   <div class="field">
                     <label>Memória tardia – após ~5 min</label>
-                    <select id="score-mem-tardia" data-block="cognition" data-max="5">
+                    <select data-block="cognition" data-max="5">
                       <option value=""></option>
-                      <option value="5">5 pts – lembra 5 palavras espontaneamente</option>
-                      <option value="4">4 pts – lembra 4 palavras espontaneamente</option>
-                      <option value="3">3 pts – lembra 3 palavras espontaneamente</option>
-                      <option value="1">1 pt – lembra 1–2 com ou sem pistas</option>
-                      <option value="0">0 pt – não lembra nenhuma, mesmo com pistas</option>
+                      <option value="5">5 pts – lembra 5 espontâneo</option>
+                      <option value="4">4 pts – lembra 4 espontâneo</option>
+                      <option value="3">3 pts – lembra 3 espontâneo</option>
+                      <option value="1">1 pt – lembra 1–2 (mesmo com pistas)</option>
+                      <option value="0">0 pt – nenhuma</option>
                     </select>
                   </div>
                   <div class="field">
                     <label>Referência</label>
-                    <textarea class="readonly" disabled>Mesmas 5 palavras: Casa · Chave · Flor · Janela · Jardim. Perguntar sem aviso prévio depois de ~5 minutos.</textarea>
+                    <textarea class="readonly" disabled>Perguntar novamente pelas 5 palavras depois de ~5 minutos, sem aviso prévio. Usar pistas categoriais se necessário.</textarea>
                   </div>
                   <div class="field">
                     <label>Obs.</label>
-                    <input data-note="memoria-tardia" placeholder="Precisou de pistas categoriais? Reconhecimento apenas?" />
+                    <input data-note="memoria-tardia" placeholder="Precisou de pistas? Reconhece mas não evoca?" />
                   </div>
                 </div>
 
-                <details>
-                  <summary>Instruções e pontuação – Memória tardia</summary>
-                  <p class="small" style="margin-top:8px;">
-                    1. Após cerca de 5 minutos (depois de fazer outros blocos), pergunte: “Quais eram as cinco palavras que combinamos no início?”<br>
-                    2. Primeiro registre o que ele lembra <strong>sem qualquer pista</strong> (espontâneo).<br>
-                    3. Se tiver dificuldade, ofereça pistas de categoria (ex.: “uma parte da casa”, “algo que usamos para abrir”).<br>
-                    4. Pontue pela melhor performance (espontâneo + com pistas):<br>
-                    • 5 pts: lembra as 5 palavras espontaneamente.<br>
-                    • 4 pts: lembra 4 espontaneamente.<br>
-                    • 3 pts: lembra 3 espontaneamente.<br>
-                    • 1 pt: lembra 1 ou 2 palavras (mesmo que precise de pistas).<br>
-                    • 0 pt: não lembra nenhuma, mesmo com pistas.
-                  </p>
-                </details>
-
-                <!-- ATENÇÃO – MESES AO CONTRÁRIO -->
+                <!-- Atenção meses -->
                 <div class="score-row">
                   <div class="field">
                     <label>Atenção – meses do ano ao contrário</label>
-                    <select id="score-meses" data-block="cognition" data-max="5">
+                    <select data-block="cognition" data-max="5">
                       <option value=""></option>
                       <option value="5">5 pts – sem erros</option>
                       <option value="4">4 pts – 1 erro com autocorreção</option>
                       <option value="3">3 pts – 2 erros</option>
-                      <option value="2">2 pts – ≥ 3 erros ou forte hesitação</option>
-                      <option value="1">1 pt – incapaz de realizar</option>
+                      <option value="2">2 pts – ≥ 3 erros/hesitação</option>
+                      <option value="1">1 pt – incapaz</option>
                     </select>
                   </div>
                   <div class="field">
                     <label>Referência</label>
-                    <textarea class="readonly" disabled>Aluno deve recitar os meses de dezembro até janeiro em ordem inversa. Erros incluem pular mês, inverter ordem ou não saber nome de meses.</textarea>
+                    <textarea class="readonly" disabled>Recitar meses de dezembro até janeiro. Erros: pular mês, inverter ordem, não conhecer nomes.</textarea>
                   </div>
                   <div class="field">
                     <label>Obs.</label>
-                    <input data-note="atencao" placeholder="Erros específicos, travamentos, não conhece meses..." />
+                    <input data-note="atencao" placeholder="Erros, travamentos, não conhece meses..." />
                   </div>
                 </div>
-
-                <details>
-                  <summary>Instruções e pontuação – Meses ao contrário</summary>
-                  <p class="small" style="margin-top:8px;">
-                    1. Diga: “Agora, diga os meses do ano de trás para frente, começando em <strong>dezembro</strong>.”<br>
-                    2. Fique em silêncio, apenas estimule com “pode continuar”.<br>
-                    3. Pontue:<br>
-                    • 5 pts: recita todos os meses de dezembro até janeiro, sem erros ou inversões.<br>
-                    • 4 pts: comete 1 erro mas corrige sozinho logo em seguida.<br>
-                    • 3 pts: comete 2 erros (troca ordem, pula mês) mesmo que corrija depois.<br>
-                    • 2 pts: 3 ou mais erros, grande dificuldade, muitas paradas, precisa de ajuda para lembrar meses.<br>
-                    • 1 pt: não consegue completar a tarefa (não sabe meses ou não consegue iniciar).
-                  </p>
-                </details>
               </div>
 
-              <!-- BLOCO 2 MOBILIDADE -->
+              <!-- DOMÍNIO 2 – MOBILIDADE FUNCIONAL -->
               <div class="block">
                 <div class="block-title">
-                  <h4>Bloco 2 – Mobilidade (máx. 25 pts)</h4>
-                  <span class="pill">🚶 Marcha e agilidade</span>
+                  <h4>🚶 Mobilidade Funcional (máx. 25 pts)</h4>
+                  <span class="pill">Capacidade de deslocamento, transferência postural e agilidade</span>
                 </div>
 
                 <details>
-                  <summary>Como preparar o ambiente</summary>
+                  <summary>Objetivo e preparação</summary>
                   <p class="small" style="margin-top:8px;">
-                    • Cadeira com encosto e sem braços, encostada na parede para não deslizar.<br>
-                    • Marcar 3 m no chão com fita ou cone para o TUG.<br>
-                    • Para caminhada, marcar claramente um percurso de 4 m em piso regular.<br>
-                    • Garantir calçado estável e supervisão próxima.
+                    • Avaliar marcha, transferências, velocidade e mudança de direção – componentes críticos para autonomia no dia a dia.<br>
+                    • Usar cadeira estável, marcação de distâncias (3 m e 4 m) e espaço livre de obstáculos.<br>
+                    • Garantir calçado seguro e supervisão próxima.
                   </p>
                 </details>
 
-                <div class="form-grid-3">
+                <!-- 1. TUG (8 pts) -->
+                <div class="score-row">
                   <div class="field">
-                    <label>Timed Up and Go (TUG)</label>
-                    <select id="score-tug" data-block="mobility">
+                    <label>1. Timed Up and Go (TUG)</label>
+                    <select data-block="mobility">
                       <option value=""></option>
-                      <option value="8">&lt; 10 s (baixo risco)</option>
-                      <option value="6">10–12 s (funcional)</option>
-                      <option value="4">13–15 s (atenção)</option>
-                      <option value="2">&gt; 15 s (risco elevado)</option>
+                      <option value="8">&lt; 10 s – baixo risco</option>
+                      <option value="6">10–12 s – funcional</option>
+                      <option value="4">13–15 s – atenção</option>
+                      <option value="2">&gt; 15 s – risco elevado</option>
                     </select>
                   </div>
                   <div class="field">
-                    <label>Velocidade da caminhada (4 m)</label>
-                    <input type="number" min="0" max="5" step="1" data-block="mobility" placeholder="0–5 pts (ver instruções abaixo)" />
+                    <label>Como medir</label>
+                    <textarea class="readonly" disabled>Sentado → levantar, andar 3 m, virar, voltar e sentar. Cronometrar do “já” até encostar de novo no encosto.</textarea>
                   </div>
                   <div class="field">
-                    <label>Sentar e levantar 5x</label>
-                    <input type="number" min="0" max="6" step="1" data-block="mobility" placeholder="0–6 pts (ver instruções abaixo)" />
+                    <label>Obs.</label>
+                    <input placeholder="Perde equilíbrio, precisa de apoio, uso de bengala..." />
                   </div>
                 </div>
 
                 <details>
-                  <summary>Instruções e pontuação – TUG</summary>
+                  <summary>Instruções – TUG</summary>
                   <p class="small" style="margin-top:8px;">
-                    1. Posição inicial: aluno sentado, costas apoiadas, pés no chão, mãos sobre as coxas.<br>
-                    2. Diga: “Quando eu disser já, levante da cadeira, ande até a marca, vire, volte e sente novamente, no seu ritmo seguro.”<br>
-                    3. Cronometre do comando “já” até o momento em que ele encosta novamente as costas no encosto.<br>
-                    4. Registre o tempo em segundos e converta em pontos:<br>
-                    • &lt; 10 s → 8 pts (mobilidade preservada).<br>
-                    • 10–12 s → 6 pts (funcional, porém com atenção).<br>
-                    • 13–15 s → 4 pts (lentificação relevante).<br>
-                    • &gt; 15 s → 2 pts (alto risco funcional / quedas).<br>
-                    5. Se precisar de apoio físico para completar, considere pontuar na faixa de maior risco, mesmo que o tempo seja menor.
+                    Diga: “Quando eu disser já, levante da cadeira, ande até a marca, vire, volte e sente novamente, no seu ritmo seguro.” Cronometre o tempo total e converta para pontos nas faixas propostas.
                   </p>
                 </details>
 
-                <details>
-                  <summary>Instruções e pontuação – Velocidade da caminhada (4 m)</summary>
-                  <p class="small" style="margin-top:8px;">
-                    1. Marque um percurso reto de 4 m no chão.<br>
-                    2. Posição inicial: aluno em pé, ambos os pés atrás da linha de partida.<br>
-                    3. Diga: “Quando eu disser já, caminhe até o final da linha no seu passo habitual, nem muito rápido, nem muito devagar.”<br>
-                    4. Inicie o cronômetro quando o primeiro pé cruza a linha de partida e pare quando o primeiro pé cruza a linha de chegada (4 m).<br>
-                    5. Calcule a velocidade aproximada (4 m ÷ tempo em segundos) e converta em pontos conforme protocolo que você decidir usar internamente. Exemplo possível:<br>
-                    • 5 pts: &gt; 1,0 m/s (≤ 4,0 s).<br>
-                    • 4 pts: 0,8–1,0 m/s (4,1–5,0 s).<br>
-                    • 3 pts: 0,6–0,79 m/s (5,1–6,5 s).<br>
-                    • 2 pts: 0,4–0,59 m/s (6,6–10 s).<br>
-                    • 1 pt: &lt; 0,4 m/s (&gt; 10 s) ou necessidade de apoio constante.
-                  </p>
-                </details>
-
-                <details>
-                  <summary>Instruções e pontuação – Sentar e levantar 5x</summary>
-                  <p class="small" style="margin-top:8px;">
-                    1. Posição inicial: aluno sentado, braços cruzados sobre o peito, pés apoiados no chão.<br>
-                    2. Diga: “Quando eu disser já, levante e sente cinco vezes, o mais rápido que conseguir com segurança, mantendo os braços cruzados.”<br>
-                    3. Inicie o cronômetro no comando “já” e pare quando ele encostar as costas na cadeira após a 5ª repetição.<br>
-                    4. Converta o tempo em uma pontuação de 0 a 6 de acordo com seus referenciais internos (idade, sexo). Exemplo possível:<br>
-                    • 6 pts: desempenho dentro ou melhor que a média esperada para idade/sexo.<br>
-                    • 4–5 pts: leve lentificação, mas funcional.<br>
-                    • 2–3 pts: lentificação importante, com pausas ou compensações.<br>
-                    • 0–1 pt: não completa a tarefa sem apoio dos braços ou precisa de ajuda física.
-                  </p>
-                </details>
-
-                <div class="field" style="max-width:320px">
-                  <label>Equilíbrio unipodal</label>
-                  <select data-block="mobility">
-                    <option value=""></option>
-                    <option value="6">≥ 30 s</option>
-                    <option value="4">20–29 s</option>
-                    <option value="2">10–19 s</option>
-                    <option value="1">&lt; 10 s</option>
-                  </select>
+                <!-- 2. Velocidade 4m (6 pts) -->
+                <div class="score-row">
+                  <div class="field">
+                    <label>2. Velocidade de marcha – 4 m</label>
+                    <select data-block="mobility">
+                      <option value=""></option>
+                      <option value="6">6 pts – &gt; 1,0 m/s (≤ 4,0 s)</option>
+                      <option value="5">5 pts – 0,8–1,0 m/s (4,1–5,0 s)</option>
+                      <option value="4">4 pts – 0,6–0,79 m/s (5,1–6,5 s)</option>
+                      <option value="2">2 pts – 0,4–0,59 m/s (6,6–10 s)</option>
+                      <option value="1">1 pt – &lt; 0,4 m/s (&gt; 10 s ou apoio constante)</option>
+                    </select>
+                  </div>
+                  <div class="field">
+                    <label>Como medir</label>
+                    <textarea class="readonly" disabled>Marcar 4 m. Caminhar em passo habitual. Cronometrar do início do movimento até cruzar a linha de chegada. Converter tempo em velocidade aproximada.</textarea>
+                  </div>
+                  <div class="field">
+                    <label>Obs.</label>
+                    <input placeholder="Assimetria de passo, arrasta pés, medo de cair..." />
+                  </div>
                 </div>
 
-                <details>
-                  <summary>Instruções e pontuação – Equilíbrio unipodal</summary>
-                  <p class="small" style="margin-top:8px;">
-                    1. Posicione o aluno em pé, próximo a uma barra/parede para segurança.<br>
-                    2. Diga: “Levante um pé do chão e mantenha o equilíbrio o máximo que conseguir. Avise se precisar apoiar.”<br>
-                    3. Cronometre desde que ele tira o pé até apoiar o pé no chão ou tocar no apoio.<br>
-                    4. Repita do outro lado se desejar e considere o melhor tempo.<br>
-                    5. Pontue:<br>
-                    • 6 pts: ≥ 30 s sem apoio.<br>
-                    • 4 pts: 20–29 s.<br>
-                    • 2 pts: 10–19 s.<br>
-                    • 1 pt: &lt; 10 s ou não consegue manter sem apoio.
-                  </p>
-                </details>
+                <!-- 3. Five Times Sit to Stand (6 pts) -->
+                <div class="score-row">
+                  <div class="field">
+                    <label>3. Five Times Sit to Stand (5xSTS)</label>
+                    <select data-block="mobility">
+                      <option value=""></option>
+                      <option value="6">6 pts – &lt;= 11 s</option>
+                      <option value="5">5 pts – 12–14 s</option>
+                      <option value="4">4 pts – 15–17 s</option>
+                      <option value="2">2 pts – 18–20 s</option>
+                      <option value="1">1 pt – &gt; 20 s ou não completa sem apoio</option>
+                    </select>
+                  </div>
+                  <div class="field">
+                    <label>Como medir</label>
+                    <textarea class="readonly" disabled>Sentar em cadeira padrão, braços cruzados. Ao comando “já”, levantar e sentar 5 vezes o mais rápido possível, sem usar as mãos. Cronometrar do “já” até sentar após a 5ª repetição.</textarea>
+                  </div>
+                  <div class="field">
+                    <label>Obs.</label>
+                    <input placeholder="Usa braços, perde alinhamento, dor ao levantar..." />
+                  </div>
+                </div>
+
+                <!-- 4. Mudança de direção (5 pts) -->
+                <div class="score-row">
+                  <div class="field">
+                    <label>4. Mudança de direção – cone 3 m</label>
+                    <select data-block="mobility">
+                      <option value=""></option>
+                      <option value="5">5 pts – excelente (fluido, sem instabilidade)</option>
+                      <option value="4">4 pts – bom (leve cautela, sem quase-queda)</option>
+                      <option value="3">3 pts – regular (passos hesitantes, leve desequilíbrio)</option>
+                      <option value="2">2 pts – ruim (instabilidade evidente, quase-queda)</option>
+                      <option value="1">1 pt – incapaz sem ajuda</option>
+                    </select>
+                  </div>
+                  <div class="field">
+                    <label>Como medir</label>
+                    <textarea class="readonly" disabled>Caminhar 3 m até um cone, contornar e retornar ao ponto inicial. Observar fluidez na virada, controle do tronco, necessidade de apoio e confiança.</textarea>
+                  </div>
+                  <div class="field">
+                    <label>Obs.</label>
+                    <input placeholder="Vira em muitos passos, agarra no cone, trava na virada..." />
+                  </div>
+                </div>
               </div>
 
-              <!-- BLOCO 3 FORÇA -->
+              <!-- DOMÍNIO 3 – FORÇA E POTÊNCIA -->
               <div class="block">
                 <div class="block-title">
-                  <h4>Bloco 3 – Força (máx. 20 pts)</h4>
-                  <span class="pill">💪 Força funcional</span>
+                  <h4>💪 Força e Potência Muscular (máx. 20 pts)</h4>
+                  <span class="pill">Força de preensão e membros inferiores</span>
                 </div>
 
                 <details>
-                  <summary>Como aplicar – Força de preensão e membros inferiores</summary>
+                  <summary>Objetivo e lógica de pontuação</summary>
                   <p class="small" style="margin-top:8px;">
-                    • Dinamômetro: medir força de preensão manual (mão dominante), 2–3 tentativas, anotando o melhor valor em kgf.<br>
-                    • Chair Stand 30s: contar quantas vezes consegue levantar e sentar em 30 segundos, com braços cruzados, usando sempre a mesma cadeira.<br>
-                    • A pontuação de 0 a 10 em cada item deve seguir tabelas internas de referência por sexo e faixa etária (ex.: tercis ou z-scores).
+                    • Integra força máxima (preensão manual) e resistência de membros inferiores (Chair Stand 30 s).<br>
+                    • Você registra os valores brutos (kgf e nº de repetições).<br>
+                    • O campo “Pontuação automática” sugere que a nota vem de uma tabela interna por sexo e idade (que você pode definir depois).
                   </p>
                 </details>
 
                 <div class="form-grid">
                   <div class="field">
-                    <label>Dinamômetro (força de preensão)</label>
-                    <input type="number" min="0" max="10" step="1" data-block="strength" placeholder="0–10 pts, conforme tabela interna" />
+                    <label>Força de preensão manual (kgf)</label>
+                    <input id="grip-kg" type="number" min="0" step="0.1" placeholder="Valor bruto em kgf" />
                   </div>
                   <div class="field">
-                    <label>Chair Stand 30 s</label>
-                    <input type="number" min="0" max="10" step="1" data-block="strength" placeholder="0–10 pts, conforme nº de repetições" />
+                    <label>Pontuação automática (0–10)</label>
+                    <input id="grip-score" type="number" min="0" max="10" step="1" data-block="strength" placeholder="0–10 pts, conforme tabela interna" />
                   </div>
                 </div>
-              </div>
 
-              <!-- BLOCO 4 EQUILÍBRIO -->
-              <div class="block">
-                <div class="block-title">
-                  <h4>Bloco 4 – Equilíbrio (máx. 15 pts)</h4>
-                  <span class="pill">⚖️ Estabilidade postural</span>
+                <div class="form-grid" style="margin-top:var(--space-4);">
+                  <div class="field">
+                    <label>Chair Stand 30 s – repetições</label>
+                    <input id="cs-reps" type="number" min="0" step="1" placeholder="Nº de repetições em 30 s" />
+                  </div>
+                  <div class="field">
+                    <label>Pontuação automática (0–10)</label>
+                    <input id="cs-score" type="number" min="0" max="10" step="1" data-block="strength" placeholder="0–10 pts, conforme tabela interna" />
+                  </div>
                 </div>
 
                 <details>
-                  <summary>Como aplicar – Posições estáticas</summary>
+                  <summary>Instruções – Preensão e Chair Stand</summary>
                   <p class="small" style="margin-top:8px;">
-                    • Realizar em área segura, próxima a barra, espaldar ou parede.<br>
-                    • Progredir de pés lado a lado → semi-tandem → tandem → caminhada em linha, conforme tolerância.<br>
-                    • Para cada tarefa, observar se mantém a posição sem apoio e sem passos compensatórios durante o tempo proposto (ex.: 10–30 s).
+                    • Preensão: sentado ou em pé, ombro neutro, cotovelo 90°, dinamômetro ajustado à mão. Fazer 2–3 tentativas, registrar o melhor valor em kgf.<br>
+                    • Chair Stand: sentado em cadeira padrão, braços cruzados. Contar quantas vezes levanta e senta em 30 s. Converter kgf e repetições em notas de 0 a 10 usando a mesma tabela sempre.
+                  </p>
+                </details>
+              </div>
+
+              <!-- DOMÍNIO 4 – CONTROLE POSTURAL -->
+              <div class="block">
+                <div class="block-title">
+                  <h4>⚖️ Controle Postural (máx. 15 pts)</h4>
+                  <span class="pill">Estabilidade, controle neuromuscular e risco de queda</span>
+                </div>
+
+                <details>
+                  <summary>Descrição e preparação</summary>
+                  <p class="small" style="margin-top:8px;">
+                    • Avalia a capacidade de manter o centro de massa dentro da base de suporte em posições desafiadoras.<br>
+                    • Realizar sempre próximo a uma barra ou espaldar, com supervisão e instrução clara sobre segurança.
                   </p>
                 </details>
 
                 <div class="form-grid-3">
                   <div class="field">
-                    <label>Tandem stance</label>
-                    <input type="number" min="0" max="5" step="1" data-block="balance" placeholder="0–5 pts (ver protocolo interno)" />
+                    <label>Semi-tandem (0–5 pts)</label>
+                    <input type="number" min="0" max="5" step="1" data-block="balance" placeholder="0–5 pts, tempo/qualidade" />
                   </div>
                   <div class="field">
-                    <label>Semi tandem</label>
+                    <label>Tandem (0–5 pts)</label>
                     <input type="number" min="0" max="5" step="1" data-block="balance" placeholder="0–5 pts" />
                   </div>
                   <div class="field">
-                    <label>Caminhada em linha</label>
+                    <label>Apoio unipodal (0–5 pts)</label>
                     <input type="number" min="0" max="5" step="1" data-block="balance" placeholder="0–5 pts" />
                   </div>
-                </div>
-              </div>
-
-              <!-- BLOCO 5 ESTILO DE VIDA -->
-              <div class="block">
-                <div class="block-title">
-                  <h4>Bloco 5 – Estilo de vida (máx. 15 pts)</h4>
-                  <span class="pill">🌿 Hábitos e proteção</span>
                 </div>
 
                 <details>
-                  <summary>Como conduzir a entrevista</summary>
+                  <summary>Instruções – Semi-tandem, Tandem e Unipodal</summary>
                   <p class="small" style="margin-top:8px;">
-                    • Tom de conversa, sem julgamento. Explique que o objetivo é ajustar treino, rotina de saúde e suporte.<br>
-                    • Pergunte sobre rotina real, não a ideal. Use exemplos concretos (quantos dias, quanto tempo, o que come de fato).<br>
-                    • Use sempre a mesma régua de 0 a 3 para favorecer comparação entre avaliações.
+                    • Semi-tandem: um pé parcialmente à frente do outro, calcanhar na altura do meio do outro pé. Avaliar tempo sem apoio nem passos.<br>
+                    • Tandem: calcanhar de um pé encostado na ponta do outro pé (pés em linha). Avaliar tempo sem apoio.<br>
+                    • Unipodal: em pé sobre um pé, outro elevado. Avaliar tempo sem apoio e sem grande oscilação. Converter tempos/qualidade em notas de 0 a 5 conforme protocolo interno.
+                  </p>
+                </details>
+              </div>
+
+              <!-- DOMÍNIO 5 – RESERVA DE SAÚDE -->
+              <div class="block">
+                <div class="block-title">
+                  <h4>🌿 Reserva de Saúde (máx. 15 pts)</h4>
+                  <span class="pill">Capacidade intrínseca e fatores protetores modificáveis</span>
+                </div>
+
+                <details>
+                  <summary>Descrição geral</summary>
+                  <p class="small" style="margin-top:8px;">
+                    • Avalia fatores de “reserva” associados a envelhecimento saudável: sono, exercício, nutrição, participação social e cognição ativa.<br>
+                    • Escala 0–3 em cada item, usando sempre a mesma régua para facilitar comparação ao longo do tempo.
                   </p>
                 </details>
 
                 <div class="form-grid-3">
                   <div class="field">
-                    <label>Sono (≥ 7 h)</label>
-                    <input type="number" min="0" max="3" step="1" data-block="lifestyle" placeholder="0–3 pts (quantidade/qualidade de sono)" />
+                    <label>Sono (0–3 pts)</label>
+                    <input type="number" min="0" max="3" step="1" data-block="lifestyle" placeholder="Quantidade/regularidade do sono" />
                   </div>
                   <div class="field">
-                    <label>Exercício (≥ 150 min/sem)</label>
-                    <input type="number" min="0" max="3" step="1" data-block="lifestyle" placeholder="0–3 pts (frequência + duração)" />
+                    <label>Exercício semanal (0–3 pts)</label>
+                    <input type="number" min="0" max="3" step="1" data-block="lifestyle" placeholder="Minutos/semana, variedade" />
                   </div>
                   <div class="field">
-                    <label>Alimentação</label>
-                    <input type="number" min="0" max="3" step="1" data-block="lifestyle" placeholder="0–3 pts (frutas, verduras, qualidade)" />
+                    <label>Nutrição (0–3 pts)</label>
+                    <input type="number" min="0" max="3" step="1" data-block="lifestyle" placeholder="Frequência de alimentos protetores" />
                   </div>
                   <div class="field">
-                    <label>Vida social</label>
-                    <input type="number" min="0" max="3" step="1" data-block="lifestyle" placeholder="0–3 pts (contato semanal com amigos/família)" />
+                    <label>Participação social (0–3 pts)</label>
+                    <input type="number" min="0" max="3" step="1" data-block="lifestyle" placeholder="Contatos/semana, grupos, atividades" />
                   </div>
                   <div class="field">
-                    <label>Humor / energia</label>
-                    <input type="number" min="0" max="3" step="1" data-block="lifestyle" placeholder="0–3 pts (autoavaliação da disposição)" />
+                    <label>Cognição ativa (0–3 pts)</label>
+                    <input type="number" min="0" max="3" step="1" data-block="lifestyle" placeholder="Leitura, estudos, jogos, cursos, instrumentos" />
                   </div>
                 </div>
               </div>
 
               <div class="field">
                 <label>Observações da avaliação</label>
-                <textarea id="testNotes" placeholder="Registre fatores de risco, quedas recentes, medos relatados, evolução percebida e sugestões para o plano de treino."></textarea>
+                <textarea id="testNotes" placeholder="Registre fatores de risco, evolução percebida e recomendações para o plano de treino e suporte."></textarea>
               </div>
               <div class="btn-row no-print">
                 <button type="submit" class="btn btn-primary">Salvar teste</button>
@@ -688,7 +654,7 @@
             <div class="report-head">
               <div>
                 <h3>Relatório M50 Mente Viva</h3>
-                <p class="muted">Resumo funcional do aluno para devolutiva e acompanhamento.</p>
+                <p class="muted">Resumo funcional por domínio, com classificação qualitativa.</p>
               </div>
               <div class="btn-row no-print">
                 <button class="btn btn-secondary" id="printBtn">Imprimir / Salvar PDF</button>
@@ -736,12 +702,20 @@
     const today = new Date().toISOString().slice(0,10);
     els.testDate.value = today;
 
-    function classify(total){
-      if(total >= 90) return 'Excelente longevidade';
-      if(total >= 80) return 'Muito bom';
-      if(total >= 70) return 'Bom';
-      if(total >= 60) return 'Atenção';
-      return 'Alto risco funcional';
+    function classifyGlobal(total){
+      if(total >= 90) return 'Excelente';
+      if(total >= 80) return 'Adequado';
+      if(total >= 70) return 'Atenção';
+      if(total >= 60) return 'Comprometimento leve';
+      return 'Necessita intervenção';
+    }
+
+    function classifyDomain(pct){
+      if(pct >= 90) return 'Excelente';
+      if(pct >= 80) return 'Adequado';
+      if(pct >= 70) return 'Atenção';
+      if(pct >= 60) return 'Comprometimento leve';
+      return 'Necessita intervenção';
     }
 
     function percent(score, max){ return Math.round((score / max) * 100) || 0; }
@@ -809,13 +783,20 @@
       const student = state.students.find(s => s.id === test.studentId);
       state.selectedTestId = testId;
       state.selectedStudentId = student.id;
-      const metrics = [
-        ['🧠 Cognição', test.cognitionPct],
-        ['🚶 Mobilidade', test.mobilityPct],
-        ['💪 Força', test.strengthPct],
-        ['⚖️ Equilíbrio', test.balancePct],
-        ['🌿 Estilo de Vida', test.lifestylePct]
+
+      const cognitionPct = percent(test.cognition,25);
+      const mobilityPct = percent(test.mobility,25);
+      const strengthPct = percent(test.strength,20);
+      const balancePct = percent(test.balance,15);
+      const lifestylePct = percent(test.lifestyle,15);
+      const domains = [
+        ['🧠 Domínio Cognitivo', cognitionPct, classifyDomain(cognitionPct)],
+        ['🚶 Mobilidade Funcional', mobilityPct, classifyDomain(mobilityPct)],
+        ['💪 Força e Potência Muscular', strengthPct, classifyDomain(strengthPct)],
+        ['⚖️ Controle Postural', balancePct, classifyDomain(balancePct)],
+        ['🌿 Reserva de Saúde', lifestylePct, classifyDomain(lifestylePct)]
       ];
+
       els.reportContent.innerHTML = `
         <div class="report">
           <div class="report-head">
@@ -824,24 +805,23 @@
               <p class="muted">Teste em ${formatDate(test.date)} · Avaliador: ${test.evaluator || 'Não informado'}</p>
             </div>
             <div>
-              <div class="pill">Total: ${test.total}/100</div>
-              <p class="small muted" style="margin-top:8px;">Classificação: ${test.classification}</p>
+              <div class="pill">Índice global: ${test.total}/100</div>
+              <p class="small muted" style="margin-top:8px;">Classificação global: ${test.classification}</p>
             </div>
           </div>
           <div class="notice small">
-            Importante: o M50 Mente Viva é um protocolo de rastreio funcional e acompanhamento de evolução.
+            Importante: o M50 Mente Viva é um índice de longevidade funcional para acompanhamento da evolução.
             Não constitui diagnóstico médico, psicológico ou neuropsicológico.
           </div>
           <div class="scores">
-            ${metrics.map(([label,val]) => `
+            ${domains.map(([label,pct,cls]) => `
               <div class="score-box">
                 <span class="small muted">${label}</span>
-                <strong>${val}%</strong>
-                <div class="bar" style="margin-top:10px"><span style="width:${val}%"></span></div>
+                <strong>${pct}%</strong>
+                <div class="bar" style="margin-top:10px"><span style="width:${pct}%"></span></div>
+                <p class="small muted" style="margin-top:8px;">${cls}</p>
               </div>`).join('')}
           </div>
-
-          <!-- AQUI VÃO ENTRAR OS GRÁFICOS NA PRÓXIMA VERSÃO -->
 
           <div class="report-grid">
             <div class="report-box">
@@ -852,12 +832,12 @@
               <p class="small muted">CPF: ${student.cpf || 'Não informado'}</p>
             </div>
             <div class="report-box">
-              <h4>Resumo por domínio</h4>
-              <p class="small muted" style="margin-top:12px;">Cognição: ${test.cognition}/25</p>
-              <p class="small muted">Mobilidade: ${test.mobility}/25</p>
-              <p class="small muted">Força: ${test.strength}/20</p>
-              <p class="small muted">Equilíbrio: ${test.balance}/15</p>
-              <p class="small muted">Estilo de vida: ${test.lifestyle}/15</p>
+              <h4>Resumo numérico por domínio</h4>
+              <p class="small muted" style="margin-top:12px;">🧠 Cognitivo: ${test.cognition}/25 (${cognitionPct}%) – ${classifyDomain(cognitionPct)}</p>
+              <p class="small muted">🚶 Mobilidade Funcional: ${test.mobility}/25 (${mobilityPct}%) – ${classifyDomain(mobilityPct)}</p>
+              <p class="small muted">💪 Força e Potência: ${test.strength}/20 (${strengthPct}%) – ${classifyDomain(strengthPct)}</p>
+              <p class="small muted">⚖️ Controle Postural: ${test.balance}/15 (${balancePct}%) – ${classifyDomain(balancePct)}</p>
+              <p class="small muted">🌿 Reserva de Saúde: ${test.lifestyle}/15 (${lifestylePct}%) – ${classifyDomain(lifestylePct)}</p>
             </div>
           </div>
           <div class="report-box">
@@ -871,7 +851,7 @@
                 <thead>
                   <tr>
                     <th>Data</th><th>Total</th><th>Classificação</th>
-                    <th>Cognição</th><th>Mobilidade</th><th>Força</th><th>Equilíbrio</th><th>Vida</th>
+                    <th>Cognitivo</th><th>Mobilidade</th><th>Força</th><th>Postural</th><th>Reserva Saúde</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -883,11 +863,11 @@
                         <td>${formatDate(t.date)}</td>
                         <td>${t.total}</td>
                         <td>${t.classification}</td>
-                        <td>${t.cognitionPct}%</td>
-                        <td>${t.mobilityPct}%</td>
-                        <td>${t.strengthPct}%</td>
-                        <td>${t.balancePct}%</td>
-                        <td>${t.lifestylePct}%</td>
+                        <td>${percent(t.cognition,25)}%</td>
+                        <td>${percent(t.mobility,25)}%</td>
+                        <td>${percent(t.strength,20)}%</td>
+                        <td>${percent(t.balance,15)}%</td>
+                        <td>${percent(t.lifestyle,15)}%</td>
                       </tr>`).join('')}
                 </tbody>
               </table>
@@ -898,11 +878,11 @@
     }
 
     function collectTestData(){
-      const cognition = sumInputs('[data-block="cognition"]');
-      const mobility = sumInputs('[data-block="mobility"]');
-      const strength = sumInputs('[data-block="strength"]');
-      const balance = sumInputs('[data-block="balance"]');
-      const lifestyle = sumInputs('[data-block="lifestyle"]');
+      const cognition = sumInputs('[data-block="cognition"]');   // máx 25
+      const mobility = sumInputs('[data-block="mobility"]');     // máx 25
+      const strength = sumInputs('[data-block="strength"]');     // máx 20
+      const balance  = sumInputs('[data-block="balance"]');      // máx 15
+      const lifestyle= sumInputs('[data-block="lifestyle"]');    // máx 15
       const total = cognition + mobility + strength + balance + lifestyle;
       return {
         studentId: els.testStudent.value,
@@ -915,7 +895,7 @@
         strengthPct: percent(strength,20),
         balancePct: percent(balance,15),
         lifestylePct: percent(lifestyle,15),
-        classification: classify(total)
+        classification: classifyGlobal(total)
       };
     }
 
@@ -933,8 +913,8 @@
         {id:id2,name:'Carlos Alberto Weber',birthDate:'1961-09-28',sex:'Masculino',cpf:'',phone:'(51) 99999-0002',email:'',notes:'Histórico de instabilidade postural.'}
       );
       state.tests.push(
-        {id:uid(),studentId:id1,date:today,evaluator:'Equipe M50',notes:'Boa evolução global. Manter estímulos cognitivos e progressão de força.',cognition:22,mobility:19,strength:15,balance:12,lifestyle:13,total:81,cognitionPct:88,mobilityPct:76,strengthPct:75,balancePct:80,lifestylePct:87,classification:'Muito bom'},
-        {id:uid(),studentId:id2,date:today,evaluator:'Equipe M50',notes:'Atenção maior para equilíbrio e mobilidade.',cognition:18,mobility:14,strength:13,balance:8,lifestyle:10,total:63,cognitionPct:72,mobilityPct:56,strengthPct:65,balancePct:53,lifestylePct:67,classification:'Atenção'}
+        {id:uid(),studentId:id1,date:today,evaluator:'Equipe M50',notes:'Boa evolução global. Manter estímulos cognitivos e progressão de força.',cognition:22,mobility:19,strength:15,balance:12,lifestyle:13,total:81,cognitionPct:88,mobilityPct:76,strengthPct:75,balancePct:80,lifestylePct:87,classification:classifyGlobal(81)},
+        {id:uid(),studentId:id2,date:today,evaluator:'Equipe M50',notes:'Atenção maior para mobilidade e controle postural.',cognition:18,mobility:14,strength:13,balance:8,lifestyle:10,total:63,cognitionPct:72,mobilityPct:56,strengthPct:65,balancePct:53,lifestylePct:67,classification:classifyGlobal(63)}
       );
     }
 
