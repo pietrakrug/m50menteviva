@@ -42,7 +42,7 @@
     .topbar{display:flex;justify-content:space-between;align-items:center;padding:var(--space-4) var(--space-6);border-bottom:1px solid var(--color-divider);background:color-mix(in srgb, var(--color-surface) 92%, transparent);backdrop-filter:blur(10px)}
     .content{overflow:auto;padding:var(--space-6);display:grid;gap:var(--space-6);background:radial-gradient(circle at top left,#eef3f1,transparent 55%),var(--color-bg)}
     .brand{display:flex;gap:var(--space-3);align-items:center}
-    .logo{width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,var(--color-primary),var(--color-blue));display:grid;place-items:center;color:white;box-shadow:var(--shadow-md)}
+    .logo{width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,var(--color-primary),var(--color-blue));display:grid;place-items:center;color:white;box-shadow:var(--shadow-sm)}
     .brand small{display:block;color:var(--color-text-muted);font-size:var(--text-xs);margin-top:2px}
     .nav{display:grid;gap:var(--space-2)}
     .nav button{display:flex;align-items:center;gap:var(--space-3);padding:.8rem .9rem;border-radius:var(--radius-lg);font-size:var(--text-sm);text-align:left}
@@ -266,109 +266,195 @@
                 <details>
                   <summary>Como aplicar este bloco</summary>
                   <p class="small" style="margin-top:8px;">
-                    • Garanta que o ambiente esteja silencioso e o aluno usando óculos/aparelho auditivo, se necessário.<br>
+                    • Ambiente calmo, com óculos/aparelho se necessários.<br>
                     • Explique: “Vou propor algumas tarefas rápidas de memória e atenção. Não é prova, é só pra conhecer melhor como você está hoje.”<br>
-                    • Siga cada subteste na ordem abaixo: Fluência verbal → Memória imediata → seguir com outros blocos → Memória tardia → Relógio → Meses ao contrário.
+                    • Ordem sugerida: Fluência verbal → Memória imediata → (aplicar outros blocos) → Teste do relógio → Memória tardia → Meses ao contrário.
                   </p>
                 </details>
 
+                <!-- FLUÊNCIA VERBAL -->
                 <div class="score-row">
                   <div class="field">
                     <label>Fluência verbal – animais em 60 s</label>
-                    <select data-block="cognition" data-max="5">
+                    <select id="score-fluencia" data-block="cognition" data-max="5">
                       <option value="">Pontuação</option>
-                      <option>5</option><option>4</option><option>3</option><option>2</option><option>1</option>
+                      <option value="5">5 pts – ≥ 20 animais</option>
+                      <option value="4">4 pts – 16 a 19 animais</option>
+                      <option value="3">3 pts – 13 a 15 animais</option>
+                      <option value="2">2 pts – 10 a 12 animais</option>
+                      <option value="1">1 pt – &lt; 10 animais</option>
                     </select>
                   </div>
-                  <div class="field"><label>Referência</label><input value="5 pts ≥ 20 animais" disabled /></div>
-                  <div class="field"><label>Obs.</label><input data-note="fluencia" placeholder="Ex.: muitos tempos de pausa, dificuldade de iniciar..." /></div>
+                  <div class="field">
+                    <label>Resumo da regra</label>
+                    <input value="Contar nº de animais diferentes em 60 s" disabled />
+                  </div>
+                  <div class="field">
+                    <label>Obs.</label>
+                    <input data-note="fluencia" placeholder="Pausas longas, repetições, dificuldade de iniciar..." />
+                  </div>
                 </div>
 
                 <details>
-                  <summary>Instruções – Fluência verbal</summary>
+                  <summary>Instruções e pontuação – Fluência verbal</summary>
                   <p class="small" style="margin-top:8px;">
                     1. Diga: “Durante 1 minuto, fale o maior número possível de <strong>animais</strong>. Pode ser qualquer animal. Comece quando eu disser já.”<br>
-                    2. Inicie o cronômetro e registre a quantidade de palavras diferentes ditas.<br>
-                    3. Não dê exemplos durante a tarefa. Só estimule: “pode continuar”.
+                    2. Inicie o cronômetro e conte apenas palavras diferentes (não repita nomes iguais).<br>
+                    3. Pontue assim:<br>
+                    • 5 pts: 20 ou mais animais.<br>
+                    • 4 pts: 16 a 19 animais.<br>
+                    • 3 pts: 13 a 15 animais.<br>
+                    • 2 pts: 10 a 12 animais.<br>
+                    • 1 pt: menos de 10 animais.
                   </p>
                 </details>
 
+                <!-- MEMÓRIA IMEDIATA (5 PALAVRAS) -->
                 <div class="score-row">
                   <div class="field">
-                    <label>Memória imediata – 3 palavras</label>
-                    <select data-block="cognition" data-max="5">
-                      <option value=""></option><option>5</option><option>3</option><option>1</option><option>0</option>
+                    <label>Memória imediata – 5 palavras</label>
+                    <select id="score-mem-imediata" data-block="cognition" data-max="5">
+                      <option value=""></option>
+                      <option value="5">5 pts – lembra 5 palavras</option>
+                      <option value="4">4 pts – lembra 4 palavras</option>
+                      <option value="3">3 pts – lembra 3 palavras</option>
+                      <option value="1">1 pt – lembra 1–2 palavras</option>
+                      <option value="0">0 pt – não lembra nenhuma</option>
                     </select>
                   </div>
-                  <div class="field"><label>Referência</label><input value="Casa · Chave · Flor" disabled /></div>
-                  <div class="field"><label>Obs.</label><input data-note="memoria-imediata" placeholder="Nº de repetições, pistas usadas..." /></div>
+                  <div class="field">
+                    <label>Palavras</label>
+                    <input value="Casa · Chave · Flor · Janela · Jardim" disabled />
+                  </div>
+                  <div class="field">
+                    <label>Obs.</label>
+                    <input data-note="memoria-imediata" placeholder="Nº de repetições necessárias, pistas, distrações..." />
+                  </div>
                 </div>
 
                 <details>
-                  <summary>Instruções – Memória imediata</summary>
+                  <summary>Instruções e pontuação – Memória imediata</summary>
                   <p class="small" style="margin-top:8px;">
-                    1. Diga pausadamente: “Vou falar três palavras. No final, peço que você repita comigo: <strong>Casa – Chave – Flor</strong>.”<br>
-                    2. Peça para ele repetir até acertar as 3 (máx. 3 tentativas).<br>
-                    3. Registre quantas palavras lembra sem ajuda na primeira tentativa.
+                    1. Diga pausadamente: “Vou falar cinco palavras. No final, peço que você repita comigo: <strong>Casa – Chave – Flor – Janela – Jardim</strong>.”<br>
+                    2. Peça para ele repetir. Se errar, repita a lista no mesmo ritmo, até 3 tentativas.<br>
+                    3. Registre quantas palavras ele consegue repetir <strong>sem ajuda</strong> na primeira tentativa e pontue:<br>
+                    • 5 pts: lembra as 5 palavras.<br>
+                    • 4 pts: lembra 4 palavras.<br>
+                    • 3 pts: lembra 3 palavras.<br>
+                    • 1 pt: lembra 1 ou 2 palavras.<br>
+                    • 0 pt: não lembra nenhuma.
                   </p>
                 </details>
 
-                <div class="score-row">
-                  <div class="field">
-                    <label>Memória tardia – após ~5 min</label>
-                    <select data-block="cognition" data-max="5">
-                      <option value=""></option><option>5</option><option>3</option><option>1</option><option>0</option>
-                    </select>
-                  </div>
-                  <div class="field"><label>Referência</label><input value="Lembrar Casa/Chave/Flor sem pistas" disabled /></div>
-                  <div class="field"><label>Obs.</label><input data-note="memoria-tardia" placeholder="Usou pistas categoriais? Sugestão?" /></div>
-                </div>
-
-                <details>
-                  <summary>Instruções – Memória tardia</summary>
-                  <p class="small" style="margin-top:8px;">
-                    1. Após ~5 minutos (enquanto faz outros blocos), pergunte: “Quais eram as três palavras que combinamos no início?”<br>
-                    2. Se não lembrar, pode dar pistas de categoria (ex.: “uma parte da casa”). Registre se precisou de pistas.
-                  </p>
-                </details>
-
+                <!-- TESTE DO RELÓGIO (VEM ANTES DA MEMÓRIA TARDIA) -->
                 <div class="score-row">
                   <div class="field">
                     <label>Teste do relógio – 11h10</label>
-                    <select data-block="cognition" data-max="5">
-                      <option value=""></option><option>5</option><option>4</option><option>3</option><option>2</option><option>1</option>
+                    <select id="score-relogio" data-block="cognition" data-max="5">
+                      <option value=""></option>
+                      <option value="5">5 pts – desenho completo, números e horário corretos</option>
+                      <option value="4">4 pts – pequenos erros (discretos, não funcionais)</option>
+                      <option value="3">3 pts – erros moderados</option>
+                      <option value="2">2 pts – muitos erros</option>
+                      <option value="1">1 pt – incapaz de executar</option>
                     </select>
                   </div>
-                  <div class="field"><label>Referência</label><input value="Relógio completo e horário correto" disabled /></div>
-                  <div class="field"><label>Obs.</label><input data-note="relogio" placeholder="Ex.: números fora da ordem, ponteiros invertidos..." /></div>
+                  <div class="field">
+                    <label>Referência</label>
+                    <input value="Relógio com todos os números e ponteiros em 11h10" disabled />
+                  </div>
+                  <div class="field">
+                    <label>Obs.</label>
+                    <input data-note="relogio" placeholder="Nºs fora de ordem, aglomerados, ponteiros trocados..." />
+                  </div>
                 </div>
 
                 <details>
-                  <summary>Instruções – Teste do relógio</summary>
+                  <summary>Instruções e pontuação – Teste do relógio</summary>
                   <p class="small" style="margin-top:8px;">
-                    1. Entregue uma folha em branco e caneta.<br>
-                    2. Diga: “Desenhe um relógio, coloque todos os números e marque as <strong>11h10</strong>.”<br>
-                    3. Não ajude com exemplos. Avalie disposição dos números e posicionamento dos ponteiros.
+                    1. Entregue folha em branco e caneta e diga: “Desenhe um relógio, coloque todos os números e marque as <strong>11 horas e 10 minutos</strong>.”<br>
+                    2. Não dê exemplos de relógio. Apenas esclareça o enunciado se ele não ouvir ou não entender.<br>
+                    3. Avalie:<br>
+                    • 5 pts: círculo reconhecível, números 1–12 na posição correta e dois ponteiros marcando claramente 11h10.<br>
+                    • 4 pts: pequenos desvios (números um pouco irregulares, ponteiro levemente mal posicionado), sem prejuízo claro para compreensão do horário.<br>
+                    • 3 pts: erros moderados – falta de alguns números, espaçamentos muito ruins, ponteiros pouco coerentes com 11h10.<br>
+                    • 2 pts: muitos erros – não organiza números em forma de relógio, horário impossível de reconhecer.<br>
+                    • 1 pt: não consegue completar a tarefa mesmo com repetição da instrução.
                   </p>
                 </details>
 
+                <!-- MEMÓRIA TARDIA (AGORA COM 5 PALAVRAS) -->
                 <div class="score-row">
                   <div class="field">
-                    <label>Atenção – meses do ano ao contrário</label>
-                    <select data-block="cognition" data-max="5">
-                      <option value=""></option><option>5</option><option>4</option><option>3</option><option>2</option><option>1</option>
+                    <label>Memória tardia – após ~5 min</label>
+                    <select id="score-mem-tardia" data-block="cognition" data-max="5">
+                      <option value=""></option>
+                      <option value="5">5 pts – lembra 5 palavras espontaneamente</option>
+                      <option value="4">4 pts – lembra 4 palavras espontaneamente</option>
+                      <option value="3">3 pts – lembra 3 palavras espontaneamente</option>
+                      <option value="1">1 pt – lembra 1–2 com ou sem pistas</option>
+                      <option value="0">0 pt – não lembra nenhuma, mesmo com pistas</option>
                     </select>
                   </div>
-                  <div class="field"><label>Referência</label><input value="Dezembro → ... → Janeiro" disabled /></div>
-                  <div class="field"><label>Obs.</label><input data-note="atencao" placeholder="Quantidade de erros, necessidade de ajuda..." /></div>
+                  <div class="field">
+                    <label>Referência</label>
+                    <input value="Casa · Chave · Flor · Janela · Jardim" disabled />
+                  </div>
+                  <div class="field">
+                    <label>Obs.</label>
+                    <input data-note="memoria-tardia" placeholder="Precisou de pistas categoriais? Reconhecimento apenas?" />
+                  </div>
                 </div>
 
                 <details>
-                  <summary>Instruções – Atenção</summary>
+                  <summary>Instruções e pontuação – Memória tardia</summary>
                   <p class="small" style="margin-top:8px;">
-                    1. Diga: “Agora, diga os meses do ano de trás para frente, começando em dezembro.”<br>
-                    2. Permaneça em silêncio, apenas estimule: “pode continuar”.<br>
-                    3. Registre erros, autocorreções e tempo excessivo.
+                    1. Após cerca de 5 minutos (depois de fazer outros blocos), pergunte: “Quais eram as cinco palavras que combinamos no início?”<br>
+                    2. Primeiro registre o que ele lembra <strong>sem qualquer pista</strong> (espontâneo).<br>
+                    3. Se tiver dificuldade, ofereça pistas de categoria (ex.: “uma parte da casa”, “algo que usamos para abrir”, “algo de natureza”).<br>
+                    4. Pontue pela melhor performance (espontâneo + com pistas):<br>
+                    • 5 pts: lembra as 5 palavras espontaneamente.<br>
+                    • 4 pts: lembra 4 espontaneamente.<br>
+                    • 3 pts: lembra 3 espontaneamente.<br>
+                    • 1 pt: lembra 1 ou 2 palavras (mesmo que precise de pistas).<br>
+                    • 0 pt: não lembra nenhuma, mesmo com pistas.
+                  </p>
+                </details>
+
+                <!-- ATENÇÃO – MESES AO CONTRÁRIO -->
+                <div class="score-row">
+                  <div class="field">
+                    <label>Atenção – meses do ano ao contrário</label>
+                    <select id="score-meses" data-block="cognition" data-max="5">
+                      <option value=""></option>
+                      <option value="5">5 pts – sem erros</option>
+                      <option value="4">4 pts – 1 erro com autocorreção</option>
+                      <option value="3">3 pts – 2 erros</option>
+                      <option value="2">2 pts – ≥ 3 erros ou forte hesitação</option>
+                      <option value="1">1 pt – incapaz de realizar</option>
+                    </select>
+                  </div>
+                  <div class="field">
+                    <label>Referência</label>
+                    <input value="Dezembro → Novembro → ... → Janeiro" disabled />
+                  </div>
+                  <div class="field">
+                    <label>Obs.</label>
+                    <input data-note="atencao" placeholder="Erros específicos, travamentos, não conhece meses..." />
+                  </div>
+                </div>
+
+                <details>
+                  <summary>Instruções e pontuação – Meses ao contrário</summary>
+                  <p class="small" style="margin-top:8px;">
+                    1. Diga: “Agora, diga os meses do ano de trás para frente, começando em <strong>dezembro</strong>.”<br>
+                    2. Fique em silêncio, apenas estimule com “pode continuar”.<br>
+                    3. Pontue:<br>
+                    • 5 pts: recita todos os meses de dezembro até janeiro, sem erros ou inversões.<br>
+                    • 4 pts: comete 1 erro mas corrige sozinho logo em seguida.<br>
+                    • 3 pts: comete 2 erros (troca ordem, pula mês) mesmo que corrija depois.<br>
+                    • 2 pts: 3 ou mais erros, grande dificuldade, muitas paradas, precisa de ajuda para lembrar meses.<br>
+                    • 1 pt: não consegue completar a tarefa (não sabe meses ou não consegue iniciar).
                   </p>
                 </details>
               </div>
@@ -784,7 +870,7 @@
     els.navButtons.forEach(btn => btn.addEventListener('click', () => renderScreen(btn.dataset.screen)));
     document.querySelectorAll('[data-screen-link]').forEach(btn => btn.addEventListener('click', () => renderScreen(btn.dataset.screenLink)));
 
-    els.studentForm.addEventListener('submit', e => {
+    els.studentForm && els.studentForm.addEventListener('submit', e => {
       e.preventDefault();
       const form = new FormData(els.studentForm);
       state.students.unshift({
@@ -804,7 +890,7 @@
       renderScreen('students');
     });
 
-    els.testForm.addEventListener('submit', e => {
+    els.testForm && els.testForm.addEventListener('submit', e => {
       e.preventDefault();
       const data = collectTestData();
       if(!data.studentId){
