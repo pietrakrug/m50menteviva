@@ -35,6 +35,7 @@
     button{cursor:pointer;border:0;background:none}
     input,select,textarea{width:100%;padding:.85rem 1rem;border:1px solid var(--color-border);border-radius:var(--radius-md);background:var(--color-surface-2)}
     textarea{min-height:96px;resize:vertical}
+    textarea.readonly{min-height:3.2rem;font-size:var(--text-xs);line-height:1.4;resize:none}
     h1,h2,h3,h4,p{margin:0}
     .app{display:grid;grid-template-columns:280px 1fr;height:100dvh;overflow:hidden}
     .sidebar{background:var(--color-surface);border-right:1px solid var(--color-divider);padding:var(--space-6);display:flex;flex-direction:column;gap:var(--space-6);overflow:auto}
@@ -63,7 +64,7 @@
     .field label{font-size:var(--text-sm);font-weight:700}
     .block{padding:var(--space-5);border:1px solid var(--color-divider);border-radius:var(--radius-lg);background:var(--color-surface-2);display:grid;gap:var(--space-4)}
     .block-title{display:flex;justify-content:space-between;align-items:center;gap:var(--space-4)}
-    .score-row{display:grid;grid-template-columns:1.4fr .7fr .6fr;gap:var(--space-3);align-items:end}
+    .score-row{display:grid;grid-template-columns:1.4fr .8fr .7fr;gap:var(--space-3);align-items:end}
     .btn-row{display:flex;flex-wrap:wrap;gap:var(--space-3)}
     .btn{padding:.9rem 1.1rem;border-radius:var(--radius-md);font-weight:700;font-size:var(--text-sm);border:1px solid transparent}
     .btn-primary{background:var(--color-primary);color:var(--color-text-inverse)}
@@ -287,7 +288,7 @@
                   </div>
                   <div class="field">
                     <label>Resumo da regra</label>
-                    <input value="Contar nº de animais diferentes em 60 s" disabled />
+                    <textarea class="readonly" disabled>Contar o número de animais diferentes ditos em 60 segundos. Não contar repetições nem palavras que não sejam animais.</textarea>
                   </div>
                   <div class="field">
                     <label>Obs.</label>
@@ -299,8 +300,8 @@
                   <summary>Instruções e pontuação – Fluência verbal</summary>
                   <p class="small" style="margin-top:8px;">
                     1. Diga: “Durante 1 minuto, fale o maior número possível de <strong>animais</strong>. Pode ser qualquer animal. Comece quando eu disser já.”<br>
-                    2. Inicie o cronômetro e conte apenas palavras diferentes (não repita nomes iguais).<br>
-                    3. Pontue assim:<br>
+                    2. Inicie o cronômetro e conte apenas palavras diferentes (não conte repetições).<br>
+                    3. Pontue:<br>
                     • 5 pts: 20 ou mais animais.<br>
                     • 4 pts: 16 a 19 animais.<br>
                     • 3 pts: 13 a 15 animais.<br>
@@ -324,7 +325,7 @@
                   </div>
                   <div class="field">
                     <label>Palavras</label>
-                    <input value="Casa · Chave · Flor · Janela · Jardim" disabled />
+                    <textarea class="readonly" disabled>Casa · Chave · Flor · Janela · Jardim</textarea>
                   </div>
                   <div class="field">
                     <label>Obs.</label>
@@ -346,7 +347,7 @@
                   </p>
                 </details>
 
-                <!-- TESTE DO RELÓGIO (VEM ANTES DA MEMÓRIA TARDIA) -->
+                <!-- TESTE DO RELÓGIO -->
                 <div class="score-row">
                   <div class="field">
                     <label>Teste do relógio – 11h10</label>
@@ -361,7 +362,7 @@
                   </div>
                   <div class="field">
                     <label>Referência</label>
-                    <input value="Relógio com todos os números e ponteiros em 11h10" disabled />
+                    <textarea class="readonly" disabled>Círculo reconhecível, números de 1 a 12 bem distribuídos e dois ponteiros marcando claramente 11h10.</textarea>
                   </div>
                   <div class="field">
                     <label>Obs.</label>
@@ -373,17 +374,17 @@
                   <summary>Instruções e pontuação – Teste do relógio</summary>
                   <p class="small" style="margin-top:8px;">
                     1. Entregue folha em branco e caneta e diga: “Desenhe um relógio, coloque todos os números e marque as <strong>11 horas e 10 minutos</strong>.”<br>
-                    2. Não dê exemplos de relógio. Apenas esclareça o enunciado se ele não ouvir ou não entender.<br>
-                    3. Avalie:<br>
-                    • 5 pts: círculo reconhecível, números 1–12 na posição correta e dois ponteiros marcando claramente 11h10.<br>
-                    • 4 pts: pequenos desvios (números um pouco irregulares, ponteiro levemente mal posicionado), sem prejuízo claro para compreensão do horário.<br>
-                    • 3 pts: erros moderados – falta de alguns números, espaçamentos muito ruins, ponteiros pouco coerentes com 11h10.<br>
+                    2. Não dê exemplos de relógio. Apenas repita o enunciado se houver dúvida auditiva ou de compreensão.<br>
+                    3. Pontuação:<br>
+                    • 5 pts: círculo bem definido, números 1–12 em posição sequencial e ponteiros indicando 11h10 (ponteiro das horas próximo do 11, dos minutos no 2).<br>
+                    • 4 pts: pequenos desvios (algum número levemente fora de posição, ponteiro não exatamente no ponto) mas a leitura de 11h10 é clara.<br>
+                    • 3 pts: erros moderados – falta de alguns números, espaçamentos muito irregulares, ponteiros pouco coerentes com 11h10.<br>
                     • 2 pts: muitos erros – não organiza números em forma de relógio, horário impossível de reconhecer.<br>
                     • 1 pt: não consegue completar a tarefa mesmo com repetição da instrução.
                   </p>
                 </details>
 
-                <!-- MEMÓRIA TARDIA (AGORA COM 5 PALAVRAS) -->
+                <!-- MEMÓRIA TARDIA -->
                 <div class="score-row">
                   <div class="field">
                     <label>Memória tardia – após ~5 min</label>
@@ -398,7 +399,7 @@
                   </div>
                   <div class="field">
                     <label>Referência</label>
-                    <input value="Casa · Chave · Flor · Janela · Jardim" disabled />
+                    <textarea class="readonly" disabled>Mesmas 5 palavras: Casa · Chave · Flor · Janela · Jardim. Perguntar sem aviso prévio depois de ~5 minutos.</textarea>
                   </div>
                   <div class="field">
                     <label>Obs.</label>
@@ -411,7 +412,7 @@
                   <p class="small" style="margin-top:8px;">
                     1. Após cerca de 5 minutos (depois de fazer outros blocos), pergunte: “Quais eram as cinco palavras que combinamos no início?”<br>
                     2. Primeiro registre o que ele lembra <strong>sem qualquer pista</strong> (espontâneo).<br>
-                    3. Se tiver dificuldade, ofereça pistas de categoria (ex.: “uma parte da casa”, “algo que usamos para abrir”, “algo de natureza”).<br>
+                    3. Se tiver dificuldade, ofereça pistas de categoria (ex.: “uma parte da casa”, “algo que usamos para abrir”).<br>
                     4. Pontue pela melhor performance (espontâneo + com pistas):<br>
                     • 5 pts: lembra as 5 palavras espontaneamente.<br>
                     • 4 pts: lembra 4 espontaneamente.<br>
@@ -436,7 +437,7 @@
                   </div>
                   <div class="field">
                     <label>Referência</label>
-                    <input value="Dezembro → Novembro → ... → Janeiro" disabled />
+                    <textarea class="readonly" disabled>Aluno deve recitar os meses de dezembro até janeiro em ordem inversa. Erros incluem pular mês, inverter ordem ou não saber nome de meses.</textarea>
                   </div>
                   <div class="field">
                     <label>Obs.</label>
@@ -469,39 +470,76 @@
                 <details>
                   <summary>Como preparar o ambiente</summary>
                   <p class="small" style="margin-top:8px;">
-                    • Use uma cadeira com encosto e sem braços, encostada na parede para não deslizar.<br>
-                    • Marque 3 m no chão com fita ou cone.<br>
-                    • Garanta que o aluno esteja com calçado seguro.
+                    • Cadeira com encosto e sem braços, encostada na parede para não deslizar.<br>
+                    • Marcar 3 m no chão com fita ou cone para o TUG.<br>
+                    • Para caminhada, marcar claramente um percurso de 4 m em piso regular.<br>
+                    • Garantir calçado estável e supervisão próxima.
                   </p>
                 </details>
 
                 <div class="form-grid-3">
                   <div class="field">
                     <label>Timed Up and Go (TUG)</label>
-                    <select data-block="mobility">
+                    <select id="score-tug" data-block="mobility">
                       <option value=""></option>
-                      <option value="8">&lt; 10 s</option>
-                      <option value="6">10–12 s</option>
-                      <option value="4">13–15 s</option>
-                      <option value="2">&gt; 15 s</option>
+                      <option value="8">&lt; 10 s (baixo risco)</option>
+                      <option value="6">10–12 s (funcional)</option>
+                      <option value="4">13–15 s (atenção)</option>
+                      <option value="2">&gt; 15 s (risco elevado)</option>
                     </select>
                   </div>
                   <div class="field">
                     <label>Velocidade da caminhada (4 m)</label>
-                    <input type="number" min="0" max="5" step="1" data-block="mobility" placeholder="0–5 pts" />
+                    <input type="number" min="0" max="5" step="1" data-block="mobility" placeholder="0–5 pts (ver instruções abaixo)" />
                   </div>
                   <div class="field">
                     <label>Sentar e levantar 5x</label>
-                    <input type="number" min="0" max="6" step="1" data-block="mobility" placeholder="0–6 pts" />
+                    <input type="number" min="0" max="6" step="1" data-block="mobility" placeholder="0–6 pts (ver instruções abaixo)" />
                   </div>
                 </div>
 
                 <details>
-                  <summary>Instruções – TUG e testes de marcha</summary>
+                  <summary>Instruções e pontuação – TUG</summary>
                   <p class="small" style="margin-top:8px;">
-                    • TUG: “Quando eu disser já, levante da cadeira, ande até a marca, vire, volte e sente novamente, no seu ritmo seguro.” Cronometre do comando “já” até sentar de volta.<br>
-                    • Velocidade: marque 4 m, cronometre o tempo de marcha habitual. Converter para pontuação conforme protocolo interno.<br>
-                    • Sentar-levantar 5x: braços cruzados no peito, contar o tempo para completar 5 repetições.
+                    1. Posição inicial: aluno sentado, costas apoiadas, pés no chão, mãos sobre as coxas.<br>
+                    2. Diga: “Quando eu disser já, levante da cadeira, ande até a marca, vire, volte e sente novamente, no seu ritmo seguro.”<br>
+                    3. Cronometre do comando “já” até o momento em que ele encosta novamente as costas no encosto.<br>
+                    4. Registre o tempo em segundos e converta em pontos:<br>
+                    • &lt; 10 s → 8 pts (mobilidade preservada).<br>
+                    • 10–12 s → 6 pts (funcional, porém com atenção).<br>
+                    • 13–15 s → 4 pts (lentificação relevante).<br>
+                    • &gt; 15 s → 2 pts (alto risco funcional / quedas).<br>
+                    5. Se precisar de apoio físico para completar, considere pontuar na faixa de maior risco, mesmo que o tempo seja menor.
+                  </p>
+                </details>
+
+                <details>
+                  <summary>Instruções e pontuação – Velocidade da caminhada (4 m)</summary>
+                  <p class="small" style="margin-top:8px;">
+                    1. Marque um percurso reto de 4 m no chão.<br>
+                    2. Posição inicial: aluno em pé, ambos os pés atrás da linha de partida.<br>
+                    3. Diga: “Quando eu disser já, caminhe até o final da linha no seu passo habitual, nem muito rápido, nem muito devagar.”<br>
+                    4. Inicie o cronômetro quando o primeiro pé cruza a linha de partida e pare quando o primeiro pé cruza a linha de chegada (4 m).<br>
+                    5. Calcule a velocidade aproximada (4 m ÷ tempo em segundos) e converta em pontos conforme protocolo que você decidir usar internamente. Exemplo possível:<br>
+                    • 5 pts: &gt; 1,0 m/s (≤ 4,0 s).<br>
+                    • 4 pts: 0,8–1,0 m/s (4,1–5,0 s).<br>
+                    • 3 pts: 0,6–0,79 m/s (5,1–6,5 s).<br>
+                    • 2 pts: 0,4–0,59 m/s (6,6–10 s).<br>
+                    • 1 pt: &lt; 0,4 m/s (&gt; 10 s) ou necessidade de apoio constante.
+                  </p>
+                </details>
+
+                <details>
+                  <summary>Instruções e pontuação – Sentar e levantar 5x</summary>
+                  <p class="small" style="margin-top:8px;">
+                    1. Posição inicial: aluno sentado, braços cruzados sobre o peito, pés apoiados no chão.<br>
+                    2. Diga: “Quando eu disser já, levante e sente cinco vezes, o mais rápido que conseguir com segurança, mantendo os braços cruzados.”<br>
+                    3. Inicie o cronômetro no comando “já” e pare quando ele encostar as costas na cadeira após a 5ª repetição.<br>
+                    4. Converta o tempo em uma pontuação de 0 a 6 de acordo com seus referenciais internos (idade, sexo). Exemplo possível:<br>
+                    • 6 pts: desempenho dentro ou melhor que a média esperada para idade/sexo.<br>
+                    • 4–5 pts: leve lentificação, mas funcional.<br>
+                    • 2–3 pts: lentificação importante, com pausas ou compensações.<br>
+                    • 0–1 pt: não completa a tarefa sem apoio dos braços ou precisa de ajuda física.
                   </p>
                 </details>
 
@@ -517,11 +555,17 @@
                 </div>
 
                 <details>
-                  <summary>Instruções – Equilíbrio unipodal</summary>
+                  <summary>Instruções e pontuação – Equilíbrio unipodal</summary>
                   <p class="small" style="margin-top:8px;">
-                    1. Aluno em pé, mãos na cintura ou ao lado do corpo, próximo de apoio.<br>
+                    1. Posicione o aluno em pé, próximo a uma barra/parede para segurança.<br>
                     2. Diga: “Levante um pé do chão e mantenha o equilíbrio o máximo que conseguir. Avise se precisar apoiar.”<br>
-                    3. Cronometre até apoiar ou recolocar o pé no chão. Repita do outro lado se quiser.
+                    3. Cronometre desde que ele tira o pé até apoiar o pé no chão ou tocar no apoio.<br>
+                    4. Repita do outro lado se desejar e considere o melhor tempo.<br>
+                    5. Pontue:<br>
+                    • 6 pts: ≥ 30 s sem apoio.<br>
+                    • 4 pts: 20–29 s.<br>
+                    • 2 pts: 10–19 s.<br>
+                    • 1 pt: &lt; 10 s ou não consegue manter sem apoio.
                   </p>
                 </details>
               </div>
@@ -536,19 +580,20 @@
                 <details>
                   <summary>Como aplicar – Força de preensão e membros inferiores</summary>
                   <p class="small" style="margin-top:8px;">
-                    • Ajuste a pontuação do dinamômetro conforme tabelas internas por sexo e idade.<br>
-                    • Chair Stand 30s: contar quantas vezes consegue levantar e sentar em 30 segundos (braços cruzados).
+                    • Dinamômetro: medir força de preensão manual (mão dominante), 2–3 tentativas, anotando o melhor valor em kgf.<br>
+                    • Chair Stand 30s: contar quantas vezes consegue levantar e sentar em 30 segundos, com braços cruzados, usando sempre a mesma cadeira.<br>
+                    • A pontuação de 0 a 10 em cada item deve seguir tabelas internas de referência por sexo e faixa etária (ex.: tercis ou z-scores).
                   </p>
                 </details>
 
                 <div class="form-grid">
                   <div class="field">
                     <label>Dinamômetro (força de preensão)</label>
-                    <input type="number" min="0" max="10" step="1" data-block="strength" placeholder="0–10 pts, conforme referência interna" />
+                    <input type="number" min="0" max="10" step="1" data-block="strength" placeholder="0–10 pts, conforme tabela interna" />
                   </div>
                   <div class="field">
                     <label>Chair Stand 30 s</label>
-                    <input type="number" min="0" max="10" step="1" data-block="strength" placeholder="0–10 pts, nº de repetições" />
+                    <input type="number" min="0" max="10" step="1" data-block="strength" placeholder="0–10 pts, conforme nº de repetições" />
                   </div>
                 </div>
               </div>
@@ -563,15 +608,25 @@
                 <details>
                   <summary>Como aplicar – Posições estáticas</summary>
                   <p class="small" style="margin-top:8px;">
-                    • Sempre próximo de uma barra ou espaldar, garantindo segurança.<br>
-                    • Posições: pés lado a lado, semi-tandem, tandem, marcha em linha. Ajustar pontuação conforme manutenção sem apoio.
+                    • Realizar em área segura, próxima a barra, espaldar ou parede.<br>
+                    • Progredir de pés lado a lado → semi-tandem → tandem → caminhada em linha, conforme tolerância.<br>
+                    • Para cada tarefa, observar se mantém a posição sem apoio e sem passos compensatórios durante o tempo proposto (ex.: 10–30 s).
                   </p>
                 </details>
 
                 <div class="form-grid-3">
-                  <div class="field"><label>Tandem stance</label><input type="number" min="0" max="5" step="1" data-block="balance" placeholder="0–5 pts" /></div>
-                  <div class="field"><label>Semi tandem</label><input type="number" min="0" max="5" step="1" data-block="balance" placeholder="0–5 pts" /></div>
-                  <div class="field"><label>Caminhada em linha</label><input type="number" min="0" max="5" step="1" data-block="balance" placeholder="0–5 pts" /></div>
+                  <div class="field">
+                    <label>Tandem stance</label>
+                    <input type="number" min="0" max="5" step="1" data-block="balance" placeholder="0–5 pts (ver protocolo interno)" />
+                  </div>
+                  <div class="field">
+                    <label>Semi tandem</label>
+                    <input type="number" min="0" max="5" step="1" data-block="balance" placeholder="0–5 pts" />
+                  </div>
+                  <div class="field">
+                    <label>Caminhada em linha</label>
+                    <input type="number" min="0" max="5" step="1" data-block="balance" placeholder="0–5 pts" />
+                  </div>
                 </div>
               </div>
 
@@ -585,17 +640,33 @@
                 <details>
                   <summary>Como conduzir a entrevista</summary>
                   <p class="small" style="margin-top:8px;">
-                    • Conduza em tom de conversa, sem julgamentos.<br>
-                    • Explique que as perguntas servem para ajustar treino, rotina e suporte, não para “aprovar” ou “reprovar”.
+                    • Tom de conversa, sem julgamento. Explique que o objetivo é ajustar treino, rotina de saúde e suporte.<br>
+                    • Pergunte sobre rotina real, não a ideal. Use exemplos concretos (quantos dias, quanto tempo, o que come de fato).<br>
+                    • Use sempre a mesma régua de 0 a 3 para favorecer comparação entre avaliações.
                   </p>
                 </details>
 
                 <div class="form-grid-3">
-                  <div class="field"><label>Sono (≥ 7 h)</label><input type="number" min="0" max="3" step="1" data-block="lifestyle" placeholder="0–3 pts" /></div>
-                  <div class="field"><label>Exercício (≥ 150 min/sem)</label><input type="number" min="0" max="3" step="1" data-block="lifestyle" placeholder="0–3 pts" /></div>
-                  <div class="field"><label>Alimentação</label><input type="number" min="0" max="3" step="1" data-block="lifestyle" placeholder="0–3 pts" /></div>
-                  <div class="field"><label>Vida social</label><input type="number" min="0" max="3" step="1" data-block="lifestyle" placeholder="0–3 pts" /></div>
-                  <div class="field"><label>Humor / energia</label><input type="number" min="0" max="3" step="1" data-block="lifestyle" placeholder="0–3 pts" /></div>
+                  <div class="field">
+                    <label>Sono (≥ 7 h)</label>
+                    <input type="number" min="0" max="3" step="1" data-block="lifestyle" placeholder="0–3 pts (quantidade/qualidade de sono)" />
+                  </div>
+                  <div class="field">
+                    <label>Exercício (≥ 150 min/sem)</label>
+                    <input type="number" min="0" max="3" step="1" data-block="lifestyle" placeholder="0–3 pts (frequência + duração)" />
+                  </div>
+                  <div class="field">
+                    <label>Alimentação</label>
+                    <input type="number" min="0" max="3" step="1" data-block="lifestyle" placeholder="0–3 pts (frutas, verduras, qualidade)" />
+                  </div>
+                  <div class="field">
+                    <label>Vida social</label>
+                    <input type="number" min="0" max="3" step="1" data-block="lifestyle" placeholder="0–3 pts (contato semanal com amigos/família)" />
+                  </div>
+                  <div class="field">
+                    <label>Humor / energia</label>
+                    <input type="number" min="0" max="3" step="1" data-block="lifestyle" placeholder="0–3 pts (autoavaliação da disposição)" />
+                  </div>
                 </div>
               </div>
 
